@@ -3,251 +3,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZAHRA BEAUTY | Luxury Custom Gifts</title>
-    <!-- خطوط فاخرة -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <title>Zahraa | Luxury Custom Gifts</title>
+    <!-- خطوط فاخرة جداً -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+    
     <style>
+        /* ألوان سينمائية فاخرة */
         :root {
-            --bg: #ffffff; 
-            --text: #111111; 
-            --pink: #e0b0c0; 
-            --dark-pink: #b5738b;
-            --gray: #888888;
-            --light-gray: #f9f9f9;
+            --bg: #0a0a0a; /* أسود مطفي */
+            --surface: #141414; /* رمادي داكن جداً */
+            --text: #f4f4f4; /* أبيض عاجي */
+            --pink: #d4a5b5; /* زهر باهت وفخم */
+            --gray: #888;
+            --border: rgba(255,255,255,0.05);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background-color: var(--bg); color: var(--text); font-family: 'Tajawal', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Tajawal', sans-serif; overflow-x: hidden; }
 
-        /* شريط علوي */
-        .top-bar { background: #000; color: #fff; text-align: center; padding: 10px; font-size: 0.8rem; letter-spacing: 1px; }
-        
-        /* القائمة */
-        nav {
-            display: flex; justify-content: center; align-items: center;
-            padding: 25px 5%; border-bottom: 1px solid #eee; position: sticky; top: 0; background: #fff; z-index: 100;
-        }
-        .logo h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; letter-spacing: 4px; font-weight: 600; }
-        .logo p { font-size: 0.7rem; color: var(--gray); letter-spacing: 3px; text-transform: uppercase; margin-top: -5px; text-align: center;}
+        /* حركات الدخول السينمائية */
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 1.2s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
 
-        /* قسم الفيديو الرئيسي */
-        .hero-section {
-            position: relative; height: 80vh; display: flex; justify-content: center; align-items: center;
-            text-align: center; overflow: hidden; margin-bottom: 50px;
-        }
-        .hero-video {
-            position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: auto; height: auto;
-            transform: translate(-50%, -50%); object-fit: cover; z-index: 1;
-        }
-        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); z-index: 2; }
-        .hero-content { position: relative; z-index: 3; color: #fff; padding: 40px; border: 1px solid rgba(255,255,255,0.5); backdrop-filter: blur(2px); }
-        .hero-content h2 { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; letter-spacing: 2px; margin-bottom: 10px; }
-        .hero-content p { font-size: 1.2rem; letter-spacing: 5px; margin-bottom: 20px; text-transform: uppercase;}
-        .btn-shop { display: inline-block; color: #fff; text-decoration: none; border-bottom: 1px solid #fff; padding-bottom: 5px; font-size: 0.9rem; letter-spacing: 2px; transition: 0.3s; }
-        .btn-shop:hover { color: var(--pink); border-color: var(--pink); }
+        /* الهيدر */
+        header { text-align: center; padding: 80px 20px 60px; position: relative; }
+        header h1 { font-family: 'Playfair Display', serif; font-size: 4.5rem; letter-spacing: 6px; margin-bottom: 10px; font-weight: 400; color: var(--text); }
+        header h1 span { color: var(--pink); font-style: italic; }
+        header p { color: var(--gray); letter-spacing: 4px; font-size: 0.8rem; text-transform: uppercase; }
+        
+        /* زر الأدمن المخفي */
+        .admin-trigger { position: absolute; top: 30px; right: 40px; font-size: 1.2rem; cursor: pointer; opacity: 0.1; transition: 0.5s; }
+        .admin-trigger:hover { opacity: 1; color: var(--pink); transform: scale(1.2); }
 
-        /* معرض الأعمال (Gallery) */
-        .gallery-section { padding: 50px 5%; max-width: 1400px; margin: 0 auto 100px; }
-        .section-title { text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; margin-bottom: 50px; }
-        
-        .gallery-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-            gap: 30px; 
-        }
-        
-        .gallery-item { 
-            background: #fff; 
-            border: 1px solid #eee; 
-            transition: 0.3s; 
-            display: flex; 
-            flex-direction: column;
-        }
-        .gallery-item:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.05); transform: translateY(-5px); }
-        
-        /* دعم الصور والفيديوهات */
-        .gallery-media { 
-            width: 100%; 
-            height: 350px; 
-            object-fit: cover; 
-            background: var(--light-gray); 
-            border-bottom: 1px solid #eee;
-        }
-        
-        .gallery-info { 
-            padding: 20px; 
+        /* المعرض */
+        .gallery-section { padding: 40px 5%; max-width: 1600px; margin: 0 auto; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 50px; }
+
+        .gallery-card { 
             text-align: center; 
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            flex-grow: 1;
-            justify-content: space-between;
+            background: var(--surface); 
+            border: 1px solid var(--border);
+            transition: all 0.6s ease;
+            position: relative;
+            overflow: hidden;
         }
-        .gallery-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--text); }
+        .gallery-card::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            box-shadow: inset 0 0 50px rgba(212, 165, 181, 0); transition: 0.6s; pointer-events: none;
+        }
+        .gallery-card:hover { transform: translateY(-15px); border-color: rgba(212, 165, 181, 0.3); }
+        .gallery-card:hover::after { box-shadow: inset 0 0 50px rgba(212, 165, 181, 0.1); }
         
-        .btn-inquiry { 
-            background: var(--text); 
-            color: #fff; 
+        .media-container { width: 100%; height: 400px; overflow: hidden; position: relative; background: #000; }
+        .media-container img, .media-container video { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.6s, transform 0.6s; }
+        .gallery-card:hover .media-container img, .gallery-card:hover .media-container video { opacity: 1; transform: scale(1.05); }
+        
+        .product-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin: 25px 0 15px; color: var(--text); }
+        
+        .inquiry-btn { 
+            display: inline-block; 
+            background: transparent; 
+            color: var(--pink); 
             text-decoration: none; 
-            padding: 12px 20px; 
+            border: 1px solid var(--pink); 
+            padding: 10px 30px; 
             font-size: 0.9rem; 
-            font-family: 'Tajawal', sans-serif;
-            transition: 0.3s; 
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
+            margin-bottom: 30px; 
+            transition: all 0.4s; 
+            border-radius: 50px;
         }
-        .btn-inquiry:hover { background: var(--pink); color: var(--text); }
+        .inquiry-btn:hover { background: var(--pink); color: #000; box-shadow: 0 0 20px rgba(212, 165, 181, 0.4); }
 
-        footer { text-align: center; padding: 50px 20px; border-top: 1px solid #eee; font-size: 0.9rem; color: var(--gray); background: var(--light-gray); }
-        .wa-channel-link { color: var(--dark-pink); text-decoration: none; display: inline-block; margin-top: 10px; font-weight: bold; }
+        /* قسم التواصل */
+        .contact-section { background: #050505; text-align: center; padding: 100px 20px; border-top: 1px solid var(--border); }
+        .contact-section h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 40px; font-weight: 400; }
+        
+        .social-icons { display: flex; justify-content: center; gap: 30px; }
+        .social-icon { 
+            width: 60px; height: 60px; border-radius: 50%; 
+            display: flex; justify-content: center; align-items: center; 
+            border: 1px solid var(--border); color: var(--gray); text-decoration: none; 
+            transition: all 0.4s ease;
+        }
+        .social-icon:hover { border-color: var(--pink); color: var(--pink); transform: translateY(-10px); box-shadow: 0 10px 20px rgba(212, 165, 181, 0.1); }
+
+        footer { text-align: center; padding: 40px; font-size: 0.8rem; color: var(--gray); border-top: 1px solid var(--border); letter-spacing: 2px; }
+
+        /* ===== لوحة التحكم الفاخرة (Glassmorphism) ===== */
+        .modal { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; 
+            backdrop-filter: blur(10px); 
+        }
+        .modal-content { 
+            background: rgba(20, 20, 20, 0.95); width: 90%; max-width: 500px; padding: 50px; 
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; position: relative; 
+            max-height: 90vh; overflow-y: auto; box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        .close-btn { position: absolute; top: 20px; left: 25px; font-size: 1.8rem; cursor: pointer; color: var(--gray); transition: 0.3s; }
+        .close-btn:hover { color: var(--pink); transform: rotate(90deg); }
+
+        .admin-form { display: flex; flex-direction: column; gap: 20px; margin-top: 20px; }
+        .admin-form input, .admin-form select { 
+            width: 100%; padding: 15px; background: rgba(255,255,255,0.05); 
+            border: 1px solid rgba(255,255,255,0.1); font-family: 'Tajawal', sans-serif; 
+            outline: none; border-radius: 8px; color: var(--text); transition: 0.3s;
+        }
+        .admin-form input:focus, .admin-form select:focus { border-color: var(--pink); background: rgba(255,255,255,0.1); }
+        .admin-form button { 
+            background: var(--pink); color: #000; border: none; padding: 15px; 
+            cursor: pointer; font-family: 'Tajawal', sans-serif; font-size: 1rem; 
+            border-radius: 8px; transition: 0.4s; font-weight: bold;
+        }
+        .admin-form button:hover { box-shadow: 0 0 20px rgba(212, 165, 181, 0.5); transform: translateY(-2px); }
+        
+        .admin-item { 
+            display: flex; justify-content: space-between; align-items: center; 
+            background: rgba(255,255,255,0.03); padding: 15px; margin-bottom: 10px; 
+            border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .admin-item span { font-size: 0.9rem; color: var(--text); }
+        .admin-item button { background: transparent; color: #ff4d4d; border: 1px solid #ff4d4d; padding: 5px 15px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; transition: 0.3s; }
+        .admin-item button:hover { background: #ff4d4d; color: #fff; }
     </style>
 </head>
 <body>
 
-    <div class="top-bar">توصيل دليفري لكل لبنان 🇱🇧</div>
+    <header class="reveal">
+        <div class="admin-trigger" onclick="openAdmin()">✦</div>
+        <h1>Zahraa <span>Beauty</span></h1>
+        <p>Exclusive Custom Gifts & Engraving</p>
+    </header>
 
-    <nav>
-        <div class="logo">
-            <h1>ZAHRA BEAUTY</h1>
-            <p>Custom Gifts & Engraving</p>
-        </div>
-    </nav>
+    <section class="gallery-section">
+        <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
 
-    <!-- الفيديو الرئيسي -->
-    <div class="hero-section">
-        <!-- ضع هنا رابط الفيديو الخاص بك (ملف محلي أو رابط خارجي) -->
-        <video class="hero-video" autoplay loop muted playsinline>
-            <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-opening-a-gift-box-with-a-ribbon-40473-large.mp4" type="video/mp4">
-        </video>
-        <div class="hero-overlay"></div>
-        
-        <div class="hero-content">
-            <p>Make it personal</p>
-            <h2>هدايا تخلّد الذكريات</h2>
-            <a href="#gallery" class="btn-shop">تصفح أعمالنا</a>
-        </div>
-    </div>
-
-    <!-- المعرض -->
-    <section class="gallery-section" id="gallery">
-        <h2 class="section-title">معرض الأعمال</h2>
-        <div class="gallery-grid" id="gallery-grid">
-            <!-- سيتم توليد المنتجات هنا تلقائياً من الجافاسكريبت -->
+    <section class="contact-section reveal">
+        <h2>Connect With Us</h2>
+        <div class="social-icons">
+            <a href="https://instagram.com/zizo_beauty__" target="_blank" class="social-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="https://wa.me/96176034514" target="_blank" class="social-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </a>
+            <a href="https://tiktok.com/@your_username" target="_blank" class="social-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+            </a>
         </div>
     </section>
 
     <footer>
-        <p>© 2024 ZAHRA BEAUTY | All Rights Reserved</p>
-        <a href="https://whatsapp.com/channel/0029Vb97aSzIHphHUuo4AM14" target="_blank" class="wa-channel-link">
-            ✨ انضم إلى قناة الستيكرات على واتساب 🎼🎧
-        </a>
+        <p>© 2024 ZAHRAA BEAUTY | ALL RIGHTS RESERVED</p>
     </footer>
 
-    <script>
-        // ⚠️ ضع هنا رابط Google Sheets الذي قمت بنشره كـ CSV
-        const GOOGLE_SHEET_CSV_URL = "ضع_رابط_جوجل_شيت_هنا";
+    <!-- لوحة التحكم -->
+    <div class="modal" id="admin-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAdmin()">×</span>
+            <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 10px; text-align: center; color: var(--pink);">لوحة التحكم</h2>
+            <p style="text-align: center; color: var(--gray); font-size: 0.8rem; margin-bottom: 30px;">إدارة معرض الأعمال</p>
+            
+            <div class="admin-form">
+                <input type="text" id="admin-name" placeholder="اسم المنتج (مثال: كنزة كوبل)">
+                <select id="admin-type">
+                    <option value="image">صورة</option>
+                    <option value="video">فيديو</option>
+                </select>
+                <input type="text" id="admin-media" placeholder="رابط الصورة أو الفيديو (URL)">
+                <button onclick="addProduct()">إضافة المنتج للمعرض</button>
+            </div>
 
-        // بيانات المعرض الافتراضية (في حال لم يتم وضع رابط جوجل شيت)
-        let galleryData = [
-            {
-                id: 1,
-                title: "كنزة كوبل مخصصة",
-                type: "image", // يمكنك تغييرها إلى "video"
-                media: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800"
-            },
-            {
-                id: 2,
-                title: "حفر اسم على سنسلة",
-                type: "image",
-                media: "https://images.unsplash.com/photo-1599643478514-4a11011d1782?w=800"
-            },
-            {
-                id: 3,
-                title: "ماغ مع برواز هدية",
-                type: "image",
-                media: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800"
-            },
-            {
-                id: 4,
-                title: "فيديو تجربة منتج",
-                type: "video",
-                // هنا رابط فيديو مباشر، يمكنك استخدام يوتيوب أو رابط MP4
-                media: "https://assets.mixkit.co/videos/preview/mixkit-woman-opening-a-gift-box-with-a-ribbon-40473-large.mp4" 
-            }
+            <hr style="margin: 30px 0; border: 0; border-top: 1px solid rgba(255,255,255,0.1);">
+
+            <h3 style="margin-bottom: 15px; font-weight: normal; color: var(--text);">المنتجات الحالية:</h3>
+            <div id="admin-list"></div>
+        </div>
+    </div>
+
+    <script>
+        // 1. كلمة السر الخاصة بك
+        const ADMIN_PASSWORD = "admin123"; 
+        
+        // 2. المنتجات الافتراضية
+        let productData = [
+            { id: 1, name: "كنزة كوبل مخصصة", type: "image", media: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800" },
+            { id: 2, name: "حفر اسم على سنسلة", type: "image", media: "https://images.unsplash.com/photo-1599643478514-4a11011d1782?w=800" },
+            { id: 3, name: "فيديو تجربة منتج", type: "video", media: "https://assets.mixkit.co/videos/preview/mixkit-woman-opening-a-gift-box-with-a-ribbon-40473-large.mp4" }
         ];
 
-        // دالة لجلب البيانات من Google Sheets
-        async function fetchGalleryData() {
-            if(GOOGLE_SHEET_CSV_URL === "ضع_رابط_جوجل_شيت_هنا") {
-                renderGallery();
-                return; // استخدام البيانات الافتراضية
-            }
-
-            try {
-                const response = await fetch(GOOGLE_SHEET_CSV_URL);
-                const data = await response.text();
-                const rows = data.split('\n').slice(1); // تجاهل الصف الأول
-
-                galleryData = []; // مسح البيانات الافتراضية
-
-                rows.forEach(row => {
-                    if(!row) return;
-                    const cols = row.split(','); 
-                    // نفترض أن الأعمدة: ID, Title, Type (image/video), Media URL
-                    if(cols.length >= 4) {
-                        galleryData.push({
-                            id: parseInt(cols[0]),
-                            title: cols[1],
-                            type: cols[2].trim(),
-                            media: cols[3]
-                        });
-                    }
-                });
-            } catch (error) {
-                console.log("خطأ في جلب البيانات، سيتم استخدام البيانات الافتراضية");
-            }
+        // حفظ واسترجاع البيانات من المتصفح
+        function loadData() {
+            const saved = localStorage.getItem('zahraa_gallery');
+            if (saved) productData = JSON.parse(saved);
+            renderGallery();
+            initAnimations(); // تشغيل الحركات
+        }
+        function saveData() {
+            localStorage.setItem('zahraa_gallery', JSON.stringify(productData));
             renderGallery();
         }
 
-        // دالة لعرض العناصر في المعرض
+        // عرض المعرض
         function renderGallery() {
             const grid = document.getElementById('gallery-grid');
+            const myPhone = "96176034514";
             grid.innerHTML = '';
-            const myPhone = "96176034514"; // رقم الواتساب الخاص بك
 
-            galleryData.forEach(item => {
-                // تجهيز رسالة الواتساب
-                const waMessage = `مرحباً، أريد الاستفسار عن هذا المنتج: *${item.title}* ✨`;
+            productData.forEach(item => {
+                const waMessage = `مرحباً، أريد الاستفسار عن: *${item.name}* ✨`;
                 const waUrl = `https://wa.me/${myPhone}?text=${encodeURIComponent(waMessage)}`;
 
-                // تحديد ما إذا كان العنصر صورة أم فيديو
                 let mediaHTML = '';
                 if(item.type === 'video') {
-                    // إذا كان فيديو، نعرضه مع أزرار التحكم
-                    mediaHTML = `<video class="gallery-media" controls><source src="${item.media}" type="video/mp4">متصفحك لا يدعم الفيديو.</video>`;
+                    mediaHTML = `<video src="${item.media}" controls muted loop></video>`;
                 } else {
-                    // إذا كان صورة
-                    mediaHTML = `<img src="${item.media}" class="gallery-media" alt="${item.title}">`;
+                    mediaHTML = `<img src="${item.media}" alt="${item.name}">`;
                 }
 
                 grid.innerHTML += `
-                    <div class="gallery-item">
-                        ${mediaHTML}
-                        <div class="gallery-info">
-                            <h3>${item.title}</h3>
-                            <a href="${waUrl}" target="_blank" class="btn-inquiry">
-                                💬 استفسر عن هذا المنتج
-                            </a>
-                        </div>
+                    <div class="gallery-card reveal">
+                        <div class="media-container">${mediaHTML}</div>
+                        <h3 class="product-title">${item.name}</h3>
+                        <a href="${waUrl}" target="_blank" class="inquiry-btn">استفسر عن المنتج</a>
+                    </div>
+                `;
+            });
+            
+            // تحديث الحركات للعناصر الجديدة
+            setTimeout(() => {
+                document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+            }, 100);
+        }
+
+        // تفعيل الحركات عند التمرير
+        function initAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        // لوحة التحكم
+        function openAdmin() {
+            const pass = prompt("أدخل كلمة السر:");
+            if (pass === ADMIN_PASSWORD) {
+                document.getElementById('admin-modal').style.display = 'flex';
+                updateAdminList();
+            } else if (pass !== null) {
+                alert("كلمة السر خاطئة!");
+            }
+        }
+
+        function closeAdmin() { document.getElementById('admin-modal').style.display = 'none'; }
+
+        function addProduct() {
+            const name = document.getElementById('admin-name').value;
+            const type = document.getElementById('admin-type').value;
+            const media = document.getElementById('admin-media').value;
+
+            if (name && media) {
+                const newId = productData.length > 0 ? Math.max(...productData.map(p => p.id)) + 1 : 1;
+                productData.push({ id: newId, name: name, type: type, media: media });
+                saveData();
+                updateAdminList();
+                document.getElementById('admin-name').value = '';
+                document.getElementById('admin-media').value = '';
+                alert("تمت الإضافة بنجاح!");
+            } else {
+                alert("الرجاء إدخال الاسم والرابط!");
+            }
+        }
+
+        function deleteProduct(id) {
+            if(confirm("هل أنت متأكد من الحذف؟")) {
+                productData = productData.filter(p => p.id !== id);
+                saveData();
+                updateAdminList();
+            }
+        }
+
+        function updateAdminList() {
+            const list = document.getElementById('admin-list');
+            list.innerHTML = '';
+            productData.forEach(item => {
+                list.innerHTML += `
+                    <div class="admin-item">
+                        <span>${item.name}</span>
+                        <button onclick="deleteProduct(${item.id})">حذف</button>
                     </div>
                 `;
             });
         }
 
-        // تشغيل الدالة عند تحميل الصفحة
-        window.onload = fetchGalleryData;
+        window.onload = loadData;
     </script>
 </body>
 </html>

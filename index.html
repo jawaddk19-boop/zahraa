@@ -3,373 +3,283 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Z H Store | هدايا فاخرة حسب الطلب</title>
-    <!-- خطوط عصرية جداً -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>Z H STORE | Luxury Gifts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --black: #0a0a0a;
-            --dark-gray: #1a1a1a;
-            --pink: #d46a8e; /* درجة زهر فخمة */
-            --light-pink: #fce8ee;
+            --bg: #faf8f6; 
+            --text: #121212; 
+            --pink: #c48b9f; 
+            --dark-pink: #9e6275;
             --white: #ffffff;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Cairo', sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); }
 
-        body {
-            background-color: var(--white);
-            color: var(--black);
-            overflow-x: hidden;
-        }
-
-        /* شريط علوي فخم */
-        .navbar {
-            background-color: rgba(10, 10, 10, 0.95);
-            backdrop-filter: blur(10px);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
+        /* شريط التنقل الفاخر */
+        nav {
+            background: var(--text);
+            color: var(--white);
+            padding: 20px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 5%;
-            border-bottom: 1px solid rgba(212, 106, 142, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--pink);
         }
-
-        .navbar h1 {
-            color: var(--white);
-            font-size: 1.5rem;
-            letter-spacing: 2px;
-        }
-
-        .navbar h1 span {
-            color: var(--pink);
-        }
-
-        /* القسم الرئيسي (الواجهة) */
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: linear-gradient(135deg, #fdfbfb 0%, #f7e6eb 100%);
-            padding: 0 20px;
-            position: relative;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50px;
-            right: -50px;
-            width: 300px;
-            height: 300px;
-            background: var(--pink);
-            border-radius: 50%;
-            filter: blur(150px);
-            opacity: 0.3;
-            z-index: 0;
-        }
-
-        .hero h2 {
-            font-size: 3rem;
-            font-weight: 900;
-            margin-bottom: 20px;
-            line-height: 1.2;
-            z-index: 1;
-            animation: fadeInDown 1s ease;
-        }
-
-        .hero h2 span {
-            color: var(--pink);
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            color: #444;
-            max-width: 700px;
-            margin-bottom: 40px;
-            z-index: 1;
-            animation: fadeInUp 1s ease 0.3s both;
-        }
-
-        /* زر الواتساب الفخم */
-        .btn-main {
-            background-color: var(--black);
-            color: var(--white);
-            padding: 18px 45px;
-            text-decoration: none;
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; letter-spacing: 2px; }
+        .logo span { color: var(--pink); }
+        
+        .cart-icon {
+            cursor: pointer;
             font-size: 1.2rem;
-            font-weight: 700;
-            border-radius: 50px;
-            transition: all 0.4s ease;
-            z-index: 1;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-            animation: fadeInUp 1s ease 0.6s both;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
+            background: var(--pink);
+            color: var(--text);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
         }
 
-        .btn-main:hover {
-            background-color: var(--pink);
-            color: var(--black);
-            transform: translateY(-5px);
-            box-shadow: 0 15px 25px rgba(212, 106, 142, 0.4);
-        }
-
-        /* قسم الخدمات */
-        .services {
-            padding: 100px 5%;
-            background-color: var(--white);
+        /* الواجهة */
+        header.hero {
             text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(to bottom, #fff, var(--bg));
         }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; color: #555; max-width: 600px; margin: 0 auto; }
 
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 900;
-            margin-bottom: 60px;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            width: 60px;
-            height: 4px;
-            background-color: var(--pink);
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-radius: 2px;
-        }
-
-        .grid {
+        /* الأقسام */
+        .section-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 2rem; margin: 60px 0 40px; }
+        
+        .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 5%;
             max-width: 1200px;
             margin: 0 auto;
         }
 
-        .card {
+        .product-card {
             background: var(--white);
-            border-radius: 20px;
-            padding: 40px 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            transition: all 0.4s ease;
-            border: 1px solid #f0f0f0;
-            position: relative;
-            overflow: hidden;
-            text-align: right;
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 5px;
-            height: 100%;
-            background-color: var(--pink);
-            transition: width 0.4s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(212, 106, 142, 0.15);
-        }
-
-        .card:hover::before {
-            width: 100%;
-            opacity: 0.05;
-        }
-
-        .card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 25px;
-            color: var(--black);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 15px;
-        }
-
-        .card ul {
-            list-style: none;
-        }
-
-        .card ul li {
-            margin-bottom: 15px;
-            color: #555;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: start;
-            gap: 10px;
-        }
-
-        .card ul li::before {
-            content: '✦';
-            color: var(--pink);
-            font-weight: bold;
-        }
-
-        /* قسم التواصل */
-        .contact {
-            background-color: var(--black);
-            color: var(--white);
-            padding: 100px 20px;
-            text-align: center;
-            position: relative;
-        }
-
-        .contact h2 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-        }
-
-        .contact h2 span {
-            color: var(--pink);
-        }
-
-        .contact p {
-            font-size: 1.2rem;
-            color: #bbb;
-            margin-bottom: 40px;
-        }
-
-        .phone-box {
-            background: rgba(255,255,255,0.05);
-            padding: 20px 40px;
             border-radius: 15px;
-            display: inline-block;
-            margin-bottom: 30px;
-            border: 1px solid rgba(212, 106, 142, 0.3);
-        }
-
-        .phone-number {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--pink);
-            direction: ltr;
-            display: block;
-        }
-
-        /* التذييل */
-        footer {
-            background-color: #050505;
-            color: #666;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
             text-align: center;
-            padding: 30px;
-            font-size: 0.9rem;
-            border-top: 1px solid #111;
+            padding-bottom: 20px;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(196, 139, 159, 0.3); }
+        .product-img { width: 100%; height: 250px; background: #eee; object-fit: cover; }
+        .product-info { padding: 20px; }
+        .product-info h3 { font-size: 1.3rem; margin-bottom: 10px; }
+        .price { color: var(--dark-pink); font-weight: bold; font-size: 1.2rem; margin-bottom: 15px; }
+        
+        .add-btn {
+            background: var(--text);
+            color: var(--white);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            font-family: 'Tajawal', sans-serif;
+        }
+        .add-btn:hover { background: var(--pink); color: var(--text); }
+
+        /* نافذة السلة (Modal) */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: var(--white); width: 90%; max-width: 600px; border-radius: 20px; padding: 30px;
+            max-height: 90vh; overflow-y: auto; position: relative;
+        }
+        .close-btn { position: absolute; top: 15px; left: 20px; font-size: 1.5rem; cursor: pointer; color: #888; }
+
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .cart-total { font-weight: bold; font-size: 1.3rem; text-align: left; margin: 20px 0; border-top: 2px solid var(--pink); padding-top: 15px;}
+
+        /* نموذج الطلب */
+        .order-form { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+        .order-form input, .order-form textarea {
+            width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-family: 'Tajawal', sans-serif;
+        }
+        .order-form label { font-weight: bold; margin-bottom: -10px; font-size: 0.9rem; }
+        
+        .payment-method {
+            background: #f0f0f0; padding: 10px; border-radius: 8px; font-weight: bold; color: var(--dark-pink); text-align: center;
         }
 
-        /* حركات (Animations) */
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
+        .submit-btn {
+            background: #25D366; color: white; border: none; padding: 15px; font-size: 1.2rem; border-radius: 50px;
+            cursor: pointer; font-weight: bold; margin-top: 10px; font-family: 'Tajawal', sans-serif;
         }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* تجاوب الهواتف */
-        @media (max-width: 768px) {
-            .hero h2 { font-size: 2rem; }
-            .hero p { font-size: 1.1rem; }
-            .section-title { font-size: 2rem; }
-            .card { padding: 30px 20px; }
-        }
+        .submit-btn:hover { background: #1ebc57; }
     </style>
 </head>
 <body>
 
     <!-- شريط التنقل -->
-    <nav class="navbar">
-        <h1>Z H <span>STORE</span></h1>
+    <nav>
+        <div class="logo">Z H <span>STORE</span></div>
+        <div class="cart-icon" onclick="openCart()">🛒 السلة (<span id="cart-count">0</span>)</div>
     </nav>
 
-    <!-- الواجهة الرئيسية -->
-    <section class="hero">
-        <h2>هدايا <span>فاخرة</span> حسب الطلب</h2>
-        <p>🎁 بدك هدية مميّزة، شخصية، وما بتنتسى؟ معنا فيك تحوّل أي صورة، اسم أو عبارة لقطعة مميّزة معمولة خصيصاً إلك.</p>
-        <a href="https://wa.me/96176034514" class="btn-main" target="_blank">
-            <span>📩</span> اطلب هديتك الآن
-        </a>
-    </section>
+    <!-- الواجهة -->
+    <header class="hero">
+        <h1>هدايا فاخرة حسب الطلب</h1>
+        <p>اكتشف مجموعتنا الحصرية من الهدايا المخصصة، الكنزات، والإكسسوارات التي تحمل ذكرياتك.</p>
+    </header>
 
-    <!-- قسم الخدمات -->
-    <section class="services">
-        <h2 class="section-title">شو منقدّم؟</h2>
-        
-        <div class="grid">
-            <!-- الكنزات -->
-            <div class="card">
-                <h3>👕 كنزات وملابس</h3>
-                <ul>
-                    <li>كنزات كوبل (Couple) مع صوركم</li>
-                    <li>طباعة أي صورة أو لوغو</li>
-                    <li>رجالي ونسواني (قماش مصوفي)</li>
-                    <li>لوغوهات المدارس والمؤسسات</li>
-                </ul>
-            </div>
-
-            <!-- الحفر -->
-            <div class="card">
-                <h3>🔥 حفر وستانلس</h3>
-                <ul>
-                    <li>قدّاحات، مسابح، وعلب دخان</li>
-                    <li>بلاكات، سناسل، ستانلس ستيل</li>
-                    <li>حفر أسماء على الجزادين</li>
-                    <li>لوغو على شنط الأرغيلة</li>
-                </ul>
-            </div>
-
-            <!-- طباعة الصور -->
-            <div class="card">
-                <h3>📸 طباعة الصور</h3>
-                <ul>
-                    <li>سناسل عليها صور تذكارية</li>
-                    <li>كفرات تلفون بصوركم</li>
-                    <li>ماغات وصخور مخصصة</li>
-                    <li>صور مع برواز مراية</li>
-                </ul>
-            </div>
+    <!-- المنتجات -->
+    <section>
+        <h2 class="section-title">🔥 مجموعتنا</h2>
+        <div class="products-grid" id="products-grid">
+            <!-- سيتم إضافة المنتجات هنا بواسطة الجافاسكريبت -->
         </div>
     </section>
 
-    <!-- قسم التواصل -->
-    <section class="contact">
-        <h2>فكرتك منك، <span>وشغلنا علينا</span>!</h2>
-        <p>🚚 توصيل دليفري لكل لبنان 🇱🇧</p>
-        
-        <div class="phone-box">
-            <span class="phone-number">+961 76 034 514</span>
+    <!-- نافذة السلة -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeCart()">&times;</span>
+            <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">سلة المشتريات</h2>
+            
+            <div id="cart-items-container">
+                <!-- المنتجات المضافة تظهر هنا -->
+            </div>
+            
+            <div class="cart-total">المجموع: <span id="total-price">0</span>$</div>
+
+            <!-- نموذج البيانات -->
+            <form class="order-form" id="checkout-form">
+                <h3 style="margin-bottom: 10px;">بيانات التوصيل:</h3>
+                <label>الاسم الكامل</label>
+                <input type="text" id="cust-name" required placeholder="اسمك الثلاثي">
+                
+                <label>رقم الهاتف (واتساب)</label>
+                <input type="tel" id="cust-phone" required placeholder="مثال: 76034514">
+                
+                <label>الموقع / العنوان بالتفصيل</label>
+                <textarea id="cust-location" required rows="2" placeholder="المحافظة، المدينة، الشارع..."></textarea>
+                
+                <label>ملاحظات إضافية (اختياري)</label>
+                <input type="text" id="cust-notes" placeholder="أي تفاصيل تريد إضافتها؟">
+
+                <label>طريقة الدفع</label>
+                <div class="payment-method">الدفع عند الإستلام 💵</div>
+
+                <button type="submit" class="submit-btn">إرسال الطلب عبر واتساب 📩</button>
+            </form>
         </div>
-        <br>
-        <a href="https://wa.me/96176034514" class="btn-main" target="_blank">
-            تواصل معنا عبر واتساب
-        </a>
-    </section>
+    </div>
 
-    <!-- التذييل -->
-    <footer>
-        <p>© 2024 Z H STORE. All rights reserved.</p>
-    </footer>
+    <script>
+        // 1. قاعدة بيانات المنتجات (يمكنك تغييرها بسهولة هنا)
+        const products = [
+            { id: 1, name: "كنزة كوبل (Couple)", price: 30, img: "https://via.placeholder.com/300x250?text=Hoodie" },
+            { id: 2, name: "سنسلة فضة بالإسم", price: 15, img: "https://via.placeholder.com/300x250?text=Necklace" },
+            { id: 3, name: "كفر تلفون بصورة", price: 10, img: "https://via.placeholder.com/300x250?text=Phone+Case" },
+            { id: 4, name: "ماغ مخصص", price: 8, img: "https://via.placeholder.com/300x250?text=Mug" }
+        ];
 
+        let cart = [];
+
+        // 2. عرض المنتجات في الصفحة
+        const grid = document.getElementById('products-grid');
+        products.forEach(prod => {
+            grid.innerHTML += `
+                <div class="product-card">
+                    <img src="${prod.img}" class="product-img" alt="${prod.name}">
+                    <div class="product-info">
+                        <h3>${prod.name}</h3>
+                        <div class="price">${prod.price}$</div>
+                        <button class="add-btn" onclick="addToCart(${prod.id})">إضافة للسلة</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        // 3. دوال السلة
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+            
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            alert("تمت الإضافة إلى السلة بنجاح!");
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.reduce((acc, item) => acc + item.qty, 0);
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <span>${item.name} (x${item.qty})</span>
+                        <span>${item.price * item.qty}$</span>
+                    </div>
+                `;
+            });
+            document.getElementById('total-price').innerText = total;
+        }
+
+        // 4. فتح وإغلاق السلة
+        function openCart() { document.getElementById('cart-modal').style.display = 'flex'; }
+        function closeCart() { document.getElementById('cart-modal').style.display = 'none'; }
+
+        // 5. إرسال الطلب عبر واتساب
+        document.getElementById('checkout-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (cart.length === 0) {
+                alert("السلة فارغة! الرجاء اختيار منتجات أولاً.");
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const location = document.getElementById('cust-location').value;
+            const notes = document.getElementById('cust-notes').value;
+            const total = document.getElementById('total-price').innerText;
+
+            // تجهيز الرسالة
+            let message = `*طلب جديد من موقع Z H STORE* 🛍️\n\n`;
+            message += `👤 *الاسم:* ${name}\n`;
+            message += `📞 *الهاتف:* ${phone}\n`;
+            message += `📍 *الموقع:* ${location}\n`;
+            message += `💳 *طريقة الدفع:* الدفع عند الإستلام\n`;
+            if (notes) message += `📝 *ملاحظات:* ${notes}\n`;
+            
+            message += `\n🛒 *المنتجات المطلوبة:*\n`;
+            cart.forEach(item => {
+                message += `- ${item.name} (الكمية: ${item.qty}) = ${item.price * item.qty}$\n`;
+            });
+            
+            message += `\n💰 *المجموع الكلي:* ${total}$\n\n`;
+            message += `يرجى تأكيد الطلب. شكراً لكم! ❤️`;
+
+            // رقم الواتساب الخاص بك
+            const myPhone = "96176034514"; 
+            
+            // فتح واتساب
+            const url = `https://wa.me/${myPhone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        });
+    </script>
 </body>
 </html>

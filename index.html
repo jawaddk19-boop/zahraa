@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -164,7 +165,7 @@ header{animation:down .6s ease both}
 </head>
 <body>
 
-<video autoplay loop muted playsinline poster="" id="bg-video" aria-hidden="true" style="display:none;"></video>
+<video autoplay loop muted playsinline preload="auto" id="bg-video" aria-hidden="true" style="display:none; transition: opacity 1s ease;"></video>
 <img id="bg-image" src="" alt="" aria-hidden="true" style="display:none;">
 <div class="vid-ov" aria-hidden="true"></div>
 
@@ -382,11 +383,20 @@ function applySettings() {
   // Background Media
   const videoEl = $('#bg-video');
   const imgEl = $('#bg-image');
-  if (s.heroVideo) {
+   if (s.heroVideo) {
     videoEl.src = s.heroVideo;
+    videoEl.load(); // إجبار المتصفح على تحميل الفيديو فوراً
     videoEl.style.display = 'block';
+    videoEl.style.opacity = '0'; // اجعله شفافاً في البداية
+    
+    // بمجرد أن يجهز الفيديو، أظهره بنعومة وشغله
+    videoEl.oncanplay = () => {
+      videoEl.style.opacity = '1';
+      videoEl.play().catch(e => console.log('Video autoplay blocked'));
+    };
+    
     imgEl.style.display = 'none';
-    videoEl.play().catch(e => console.log('Video autoplay blocked'));
+  }
   } else if (s.heroImage) {
     imgEl.src = s.heroImage;
     imgEl.style.display = 'block';

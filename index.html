@@ -22,7 +22,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:va
 nav{display:flex;gap:1.4rem;font-size:.95rem}
 nav a{text-decoration:none;color:var(--muted)}
 nav a:hover{color:#fff}
-.btn{display:inline-block;background:var(--btn);color:var(--on-btn);padding:.8rem 1.4rem;border-radius:999px;font:600 1rem var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.btn{display:inline-block;background:var(--btn);color:var(--on-btn);padding:.8rem 1.4rem;border-radius:999px;font:600 1rem var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;text-align:center;}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .btn:active{transform:scale(.97)}
 .btn.ghost{background:rgba(255,255,255,0.1);color:#fff;border:1.5px solid var(--line);backdrop-filter:blur(5px);}
@@ -107,33 +107,49 @@ footer{background:rgba(0,0,0,.8);border-top:1px solid var(--line);padding:2rem 0
 .cart-btn{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .cart-btn.bump{animation:bump .5s ease}
 
-.cart-bd{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:70;display:none}
-.cart-bd.open{display:flex;justify-content:flex-end;animation:fadein .25s ease}
-.cart-bd.open .cart-panel{animation:slidein .3s ease}
-.cart-panel{background:rgba(20,20,20,0.95);border-left:1px solid var(--line);color:#fff;width:min(420px,100%);height:100%;display:flex;flex-direction:column;padding:calc(1.2rem + env(safe-area-inset-top,0px)) 1.2rem calc(1.2rem + env(safe-area-inset-bottom,0px));overflow-y:auto;backdrop-filter:blur(20px);}
-.cart-head{display:flex;justify-content:space-between;align-items:center}
-.cart-head h2{font-size:1.6rem;margin:0;color:#fff;}
-.cart-x{background:none;border:0;font-size:2rem;line-height:1;color:var(--muted);cursor:pointer}
-.cart-items{flex:1;overflow:auto;margin:.8rem 0}
-.ci{display:flex;gap:.8rem;align-items:center;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid var(--line)}
-.ci small{color:var(--muted);display:block}
-.ci .rm{background:none;border:0;padding:0;color:var(--muted);cursor:pointer;text-decoration:underline;font:inherit;font-size:.85rem}
-.cart-total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:600;margin-bottom:.8rem;color:#fff;}
-.cart-send{display:block;text-align:center}
+/* ===== الشريط الجانبي الفخم للسلة ===== */
+.cart-bd{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:100;display:none;opacity:0;transition:opacity .3s ease;}
+.cart-bd.open{display:flex;justify-content:flex-end;opacity:1;animation:fadein .3s ease}
+.cart-panel{background:rgba(15,15,15,0.95);border-left:1px solid rgba(255,255,255,0.1);color:#fff;width:min(450px,100%);height:100%;display:flex;flex-direction:column;padding:calc(1.5rem + env(safe-area-inset-top,0px)) 1.5rem calc(1.5rem + env(safe-area-inset-bottom,0px));overflow-y:auto;box-shadow:-20px 0 50px rgba(0,0,0,0.5);animation:slidein .3s ease;}
+@keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
 
-.co{display:grid;gap:.9rem;margin-bottom:1rem}
-.co label,.co .lbl,.co legend{font-weight:600;font-size:.9rem;display:grid;gap:.3rem;color:var(--muted);}
-.co input[type=text],.co textarea,.co select{width:100%;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.5);color:#fff;font:inherit}
-.co fieldset{border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;display:grid;gap:.4rem;margin:0}
-.co .rad{display:flex;align-items:center;gap:.5rem;font-weight:500;flex-direction:row;color:#fff;}
+.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1rem;}
+.cart-head h2{font-size:1.8rem;margin:0;color:#fff;font-family:var(--serif);}
+.cart-x{background:none;border:0;font-size:2.5rem;line-height:1;color:var(--muted);cursor:pointer;transition:transform .2s;}
+.cart-x:hover{transform:rotate(90deg);color:#fff;}
+
+.cart-items{flex:1;overflow-y:auto;padding-right:.5rem;margin-bottom:1rem;}
+.cart-items::-webkit-scrollbar{width:6px;}
+.cart-items::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;}
+
+.ci{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--line);}
+.ci img{width:70px;height:85px;object-fit:cover;border-radius:8px;}
+.ci-info{flex:1;}
+.ci-info strong{display:block;font-size:1.1rem;color:#fff;margin-bottom:.2rem;}
+.ci-info small{color:var(--muted);font-size:.85rem;display:block;}
+.ci-actions{text-align:right;}
+.ci-actions .price{font-weight:700;color:var(--accent);margin-bottom:.5rem;font-size:1.1rem;}
+.rm{background:none;border:0;color:#ff6b6b;cursor:pointer;font-size:.85rem;text-decoration:underline;padding:0;opacity:.8;}
+.rm:hover{opacity:1;}
+
+.cart-total{display:flex;justify-content:space-between;font-size:1.4rem;font-weight:700;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);color:#fff;}
+.cart-total span:last-child{color:var(--accent);}
+
+/* استمارة الشحن */
+.co{display:grid;gap:.8rem;margin-bottom:1rem}
+.co label,.co .lbl,.co legend{font-weight:600;font-size:.85rem;display:grid;gap:.2rem;color:var(--muted);}
+.co input[type=text],.co textarea,.co select{width:100%;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.5);color:#fff;font:inherit;font-size:.9rem;}
+.co fieldset{border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem;display:grid;gap:.3rem;margin:0}
+.co .rad{display:flex;align-items:center;gap:.5rem;font-weight:500;flex-direction:row;color:#fff;font-size:.9rem;}
 .co small{color:var(--muted)}
 .co-err{color:#FF8A80;font-weight:500;margin:0;min-height:1.2em;font-size:.85rem}
+.cart-send{display:block;text-align:center;width:100%;padding:1rem;font-size:1.1rem;margin-top:auto;}
+
 .dt-g{display:grid;gap:.5rem}.dt-g img{width:100%;border-radius:12px;display:block}
 
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes down{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
-@keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
 @keyframes bump{30%{transform:scale(1.2)}60%{transform:scale(.95)}}
 @keyframes ring{0%,100%{box-shadow:0 6px 20px rgba(0,0,0,.3),0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 6px 20px rgba(0,0,0,.3),0 0 0 12px rgba(37,211,102,0)}}
 header{animation:down .6s ease both}
@@ -147,6 +163,8 @@ header{animation:down .6s ease both}
   .row{flex-wrap:wrap;gap:.4rem}.qty button{width:1.8rem;height:1.8rem}
   .ord{padding:.5rem .4rem;font-size:.85rem}
   #shop,#story,#faq{padding:2rem .9rem}
+  .cart-panel{padding:1rem;}
+  .cart-head h2{font-size:1.5rem;}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -241,10 +259,18 @@ header{animation:down .6s ease both}
 <a class="wa-fab" id="wa-fab" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
 <button type="button" class="btn cart-btn" id="cart-btn">Cart (<span id="cart-n">0</span>)</button>
 
+<!-- الشريط الجانبي الفخم -->
 <div class="cart-bd" id="cart">
   <div class="cart-panel" role="dialog" aria-label="Your cart">
-    <div class="cart-head"><h2>Your cart</h2><button type="button" class="cart-x" id="cart-x" aria-label="Close">×</button></div>
+    <div class="cart-head">
+      <h2>Shopping Bag</h2>
+      <button type="button" class="cart-x" id="cart-x" aria-label="Close">×</button>
+    </div>
+    
     <div class="cart-items" id="cart-items"></div>
+    
+    <div class="cart-total"><span>Total</span><span id="cart-total">$0</span></div>
+    
     <div class="co" id="co" hidden>
       <fieldset><legend>How do you want your order?</legend>
         <label class="rad"><input type="radio" name="mode" value="Delivery" checked> Delivery</label>
@@ -265,11 +291,13 @@ header{animation:down .6s ease both}
       <label>Notes (gift message, special requests)<textarea id="co-notes" rows="2"></textarea></label>
       <p class="co-err" id="co-err" role="alert"></p>
     </div>
-    <div class="cart-total"><span>Total</span><span id="cart-total">$0</span></div>
+    
     <a class="btn cart-send" id="cart-send" href="#" hidden>Send order on WhatsApp</a>
   </div>
 </div>
+
 <div class="cart-bd" id="dt"><div class="cart-panel" id="dt-p" role="dialog" aria-label="Product details"></div></div>
+
 <footer id="contact">
   <div class="wrap foot">
     <div><strong style="font:400 1.3rem var(--serif);color:#fff">Fayrouza Scarves</strong><br>© <span id="yr">2026</span> Fayrouza Scarves. Prices in USD.</div>
@@ -396,9 +424,7 @@ function buildChips() {
   ).join('');
   $$('#cats .chip').forEach(b => b.addEventListener('click', () => {
     state.cat = state.cat === b.dataset.cat ? '' : b.dataset.cat;
-    state.sub = ''; 
-    state.color = ''; 
-    buildChips(); render();
+    state.sub = ''; state.color = ''; buildChips(); render();
   }));
 
   const subs = [...new Set(state.products.filter(p => state.cat ? p.k === state.cat : false).map(p => p.sub).filter(Boolean))];
@@ -410,13 +436,10 @@ function buildChips() {
     ).join('');
     $$('#sub-chips .chip').forEach(b => b.addEventListener('click', () => {
       state.sub = state.sub === b.dataset.sub ? '' : b.dataset.sub;
-      state.color = ''; 
-      buildChips(); render();
+      state.color = ''; buildChips(); render();
     }));
   } else {
-    subBox.style.display = 'none';
-    subBox.innerHTML = '';
-    state.sub = '';
+    subBox.style.display = 'none'; subBox.innerHTML = ''; state.sub = '';
   }
 
   let availableProds = state.products;
@@ -632,10 +655,10 @@ function addToCart(code, qty) {
   const p = state.products.find(x => x.code === code);
   if (!p || p.s === 0) return;
 
-  // الصوت الذي تمت إضافته هنا
+  // الصوت الجديد الناعم جداً
   try {
-    const sound = new Audio('https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3');
-    sound.volume = 0.5;
+    const sound = new Audio('https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3');
+    sound.volume = 0.3;
     sound.play().catch(e => console.log('المتصفح منع الصوت'));
   } catch(e) {}
 
@@ -674,7 +697,7 @@ function renderCart() {
   $('#cart-n').textContent = n;
 
   if (!state.cart.length) {
-    $('#cart-items').innerHTML = '<p style="color:var(--muted)">Your cart is empty.</p>';
+    $('#cart-items').innerHTML = '<p style="color:var(--muted);text-align:center;padding:2rem 0;">Your cart is empty.</p>';
     $('#co').hidden = true;
     $('#cart-send').hidden = true;
     $('#cart-total').textContent = '$0';
@@ -685,12 +708,13 @@ function renderCart() {
     const p = state.products.find(x => x.code === item.code) || { n: 'منتج محذوف', p: 0, c: '' };
     return `
       <div class="ci">
-        <div>
+        ${p.img ? `<img src="${esc(p.img)}" alt="">` : ''}
+        <div class="ci-info">
           <strong>${esc(p.n)}</strong>
           <small>${esc(p.c || '')} · ${fmt(p.p)} × ${item.qty}</small>
         </div>
-        <div style="text-align:right">
-          <div style="font-weight:700">${fmt(p.p * item.qty)}</div>
+        <div class="ci-actions">
+          <div class="price">${fmt(p.p * item.qty)}</div>
           <button class="rm" data-rm="${esc(item.code)}" type="button">Remove</button>
         </div>
       </div>
@@ -820,3 +844,4 @@ $('#cart-send').addEventListener('click', async e => {
 </script>
 </body>
 </html>
+```

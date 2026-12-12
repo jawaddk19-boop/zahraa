@@ -41,6 +41,31 @@ section{padding:3rem 0}
 h2{font:400 clamp(1.8rem,3.6vw,2.5rem)/1.1 var(--serif);margin:0 0 .5rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8);}
 .sub{color:var(--muted);margin:0 0 1.6rem;max-width:52ch;text-shadow:0 1px 5px rgba(0,0,0,.8);}
 
+/* ===== قسم Best Sellers الجديد (فقط) ===== */
+#best-sellers { padding: 5rem 1.25rem; background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+#best-sellers h2 { text-align: center; margin-bottom: 3rem; font-size: 3rem; }
+.bs-carousel { display: flex; justify-content: center; align-items: center; position: relative; max-width: 1000px; margin: 0 auto; height: 500px; }
+.bs-card { background: #fff; color: #111; width: 300px; border-radius: 4px; padding: 1.5rem; box-shadow: 0 15px 35px rgba(0,0,0,0.3); position: absolute; transition: all 0.4s ease; cursor: pointer; }
+.bs-card img { width: 100%; height: 250px; object-fit: cover; margin-bottom: 1rem; border-radius: 2px; }
+.bs-card h3 { font: 400 1.6rem var(--serif); margin: 0 0 .5rem; color: #111; }
+.bs-card p { color: #666; font-size: .9rem; margin: 0 0 1rem; }
+.bs-card .bs-price { font-size: 1.4rem; font-weight: 600; color: #111; display: flex; justify-content: space-between; align-items: center; }
+.bs-card .bs-btn { display: block; width: 100%; text-align: center; background: transparent; border: 1px solid #111; color: #111; padding: .8rem; margin-top: 1rem; font-weight: 600; text-transform: uppercase; font-size: .8rem; cursor: pointer; transition: all .2s; }
+.bs-card .bs-btn:hover { background: #111; color: #fff; }
+.bs-fav { position: absolute; top: 2rem; right: 2rem; width: 2.5rem; height: 2.5rem; background: #fff; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: none; cursor: pointer; font-size: 1.2rem; }
+
+/* تموضع الكروت (المنتصف أكبر، والجانبية مائلة) */
+.bs-card.center { z-index: 3; transform: translateX(0) scale(1.05); }
+.bs-card.left { z-index: 2; transform: translateX(-220px) rotate(-5deg) scale(0.9); opacity: 0.9; }
+.bs-card.right { z-index: 2; transform: translateX(220px) rotate(5deg) scale(0.9); opacity: 0.9; }
+
+@media (max-width: 900px) {
+  .bs-carousel { height: auto; display: flex; flex-direction: column; gap: 2rem; }
+  .bs-card { position: relative; transform: none !important; width: 100%; max-width: 350px; opacity: 1 !important; }
+  .bs-card.center { transform: none !important; }
+}
+/* ========================================== */
+
 .scanner,.about{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.6rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.6rem;margin:0 0 1.8rem;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,0.3);}
 .about{grid-template-columns:1fr 1fr;padding:2.5rem;gap:3rem;}
 
@@ -68,7 +93,6 @@ h2{font:400 clamp(1.8rem,3.6vw,2.5rem)/1.1 var(--serif);margin:0 0 .5rem;color:#
 .card[hidden]{display:none}
 .card:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(0,0,0,.5);border-color:rgba(255,255,255,0.4);}
 
-/* تأثير اللمعة الذهبية الفخمة */
 .sw::after {content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);transform:skewX(-25deg);transition:left .7s ease;z-index:2;pointer-events:none;}
 .card:hover .sw::after {left:150%;}
 
@@ -140,7 +164,6 @@ footer{background:rgba(0,0,0,.8);border-top:1px solid var(--line);padding:2rem 0
 .cart-total{display:flex;justify-content:space-between;font-size:1.4rem;font-weight:700;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);color:#fff;}
 .cart-total span:last-child{color:var(--accent);}
 
-/* استمارة الشحن */
 .co{display:grid;gap:.8rem;margin-bottom:1rem}
 .co label,.co .lbl,.co legend{font-weight:600;font-size:.85rem;display:grid;gap:.2rem;color:var(--muted);}
 .co input[type=text],.co textarea,.co select{width:100%;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.5);color:#fff;font:inherit;font-size:.9rem;}
@@ -183,16 +206,27 @@ header{animation:down .6s ease both}
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top">Fayrouza <span lang="ar" dir="rtl">فيروزة</span></a>
-    <nav aria-label="Main"><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Main"><a href="#best-sellers">Best Sellers</a><a href="#shop">Shop</a><a href="#story">Our story</a></nav>
     <a class="btn" id="wa-top" href="#">Order on WhatsApp</a>
   </div>
 </header>
+
 <main id="top">
   <section class="hero" style="padding:0">
     <div class="hero-content">
       <h1>Fayrouza, your colour and elegance.</h1>
       <p>A collection of esarp, mandil and khaliji scarves in the most beautiful colours. Upload a photo of your outfit and we’ll find your match.</p>
       <div class="cta"><a class="btn" href="#shop">Shop scarves</a><a class="btn ghost" href="#scan">Scan a colour</a></div>
+    </div>
+  </section>
+
+  <!-- قسم Best Sellers الذي طلبته -->
+  <section id="best-sellers">
+    <div class="wrap">
+      <h2>Best Sellers</h2>
+      <div class="bs-carousel" id="bs-carousel">
+        <!-- سيتم توليد الكروت هنا بواسطة الجافاسكريبت -->
+      </div>
     </div>
   </section>
 
@@ -264,7 +298,6 @@ header{animation:down .6s ease both}
 <a class="wa-fab" id="wa-fab" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
 <button type="button" class="btn cart-btn" id="cart-btn">Cart (<span id="cart-n">0</span>)</button>
 
-<!-- الشريط الجانبي الفخم -->
 <div class="cart-bd" id="cart">
   <div class="cart-panel" role="dialog" aria-label="Your cart">
     <div class="cart-head">
@@ -273,7 +306,6 @@ header{animation:down .6s ease both}
     </div>
     
     <div class="cart-items" id="cart-items"></div>
-    
     <div class="cart-total"><span>Total</span><span id="cart-total">$0</span></div>
     
     <div class="co" id="co" hidden>
@@ -310,7 +342,7 @@ header{animation:down .6s ease both}
   </div>
 </footer>
 
-<!-- البيانات المحدثة بالمنتجات التي طلبتها -->
+<!-- البيانات المحدثة بالمنتجات الثمانية التي طلبتها -->
 <script type="application/json" id="site-data">
 {
   "products": [
@@ -375,6 +407,7 @@ const DEFAULT_SHIPPING = { Beirut: 4, 'Mount Lebanon': 5, North: 6, South: 6, Be
   } catch (err) { console.warn('settings failed:', err); }
 
   applySettings();
+  renderBestSellers(); // استدعاء دالة عرض الأكثر مبيعاً
   buildChips();
   buildAreaOptions();
   render();
@@ -383,13 +416,48 @@ const DEFAULT_SHIPPING = { Beirut: 4, 'Mount Lebanon': 5, North: 6, South: 6, Be
   try {
     db.collection('products').onSnapshot(snap => {
       const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      if (list.length) { state.products = list; buildChips(); render(); }
+      if (list.length) { state.products = list; buildChips(); render(); renderBestSellers(); }
     });
     db.doc('settings/site').onSnapshot(doc => {
       if (doc.exists) { state.settings = doc.data(); applySettings(); buildAreaOptions(); }
     });
   } catch(e) {}
 })();
+
+/* ===== دالة عرض قسم Best Sellers ===== */
+function renderBestSellers() {
+  // نأخذ أول 3 منتجات لعرضها
+  const topProducts = state.products.slice(0, 3);
+  if (topProducts.length === 0) return;
+
+  const html = topProducts.map((p, index) => {
+    const positionClass = index === 1 ? 'center' : (index === 0 ? 'left' : 'right');
+    return `
+      <div class="bs-card ${positionClass}">
+        <button class="bs-fav" aria-label="Favorite">♡</button>
+        <div data-open="${esc(p.code)}" style="cursor:pointer">
+          ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}">` : `<div style="height:250px;background:linear-gradient(145deg,${p.a},${p.b});border-radius:2px;margin-bottom:1rem"></div>`}
+          <h3>${esc(p.n)}</h3>
+          <p>${esc(p.t || p.sub || '')}</p>
+        </div>
+        <div class="bs-price">
+          <span>${fmt(p.p)}</span>
+        </div>
+        <button class="bs-btn" data-add="${esc(p.code)}">Add to bag</button>
+      </div>
+    `;
+  }).join('');
+
+  $('#bs-carousel').innerHTML = html;
+
+  // ربط الأزرار
+  $$('.bs-card [data-open]').forEach(el => el.addEventListener('click', () => openDetails(el.dataset.open)));
+  $$('.bs-card .bs-btn').forEach(b => b.addEventListener('click', (e) => {
+    e.stopPropagation();
+    addToCart(b.dataset.add, 1);
+  }));
+}
+/* =================================== */
 
 function applySettings() {
   const s = state.settings || {};
@@ -674,7 +742,6 @@ function addToCart(code, qty) {
   const p = state.products.find(x => x.code === code);
   if (!p || p.s === 0) return;
 
-  // الصوت
   try {
     const sound = new Audio('https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3');
     sound.volume = 0.3;
@@ -863,4 +930,3 @@ $('#cart-send').addEventListener('click', async e => {
 </script>
 </body>
 </html>
-```

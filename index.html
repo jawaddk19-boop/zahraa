@@ -50,12 +50,12 @@ h2{font:400 clamp(1.8rem,3.6vw,2.5rem)/1.1 var(--serif);margin:0 0 .5rem;color:#
   overflow-x: auto; 
   padding: 1rem 1.25rem 3rem 1.25rem; 
   scroll-snap-type: x mandatory; 
-  scrollbar-width: none; /* فايرفوكس */
-  -ms-overflow-style: none;  /* IE */
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
   max-width: 1120px;
   margin: 0 auto;
 }
-.bs-scroll-container::-webkit-scrollbar { display: none; } /* كروم وسفاري */
+.bs-scroll-container::-webkit-scrollbar { display: none; } 
 
 .bs-card { 
   flex: 0 0 280px; 
@@ -74,6 +74,7 @@ h2{font:400 clamp(1.8rem,3.6vw,2.5rem)/1.1 var(--serif);margin:0 0 .5rem;color:#
 }
 .bs-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.4); }
 .bs-card img { width: 100%; height: 280px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem; cursor: pointer; }
+.bs-card .bs-fallback { width: 100%; height: 280px; border-radius: 8px; margin-bottom: 1rem; display:grid; place-items:center; font-size:2rem; color:rgba(255,255,255,0.5); }
 .bs-card h3 { font: 400 1.4rem var(--serif); margin: 0 0 .3rem; color: #fff; cursor: pointer; }
 .bs-card p { color: var(--muted); font-size: .9rem; margin: 0 0 1rem; }
 .bs-card .bs-price { font-size: 1.2rem; font-weight: 600; color: var(--accent); margin-bottom: 1rem; }
@@ -244,13 +245,10 @@ header{animation:down .6s ease both}
     </div>
   </section>
 
-  <!-- قسم Best Sellers الجديد (سحب + زجاجي) -->
   <section id="best-sellers">
     <div class="wrap">
       <h2>Best Sellers</h2>
-      <div class="bs-scroll-container" id="bs-container">
-        <!-- سيتم توليد الكروت هنا -->
-      </div>
+      <div class="bs-scroll-container" id="bs-container"></div>
     </div>
   </section>
 
@@ -366,17 +364,40 @@ header{animation:down .6s ease both}
   </div>
 </footer>
 
+<!-- البيانات الكاملة للجدول (30 منتج) -->
 <script type="application/json" id="site-data">
 {
   "products": [
-    {"n":"Masri", "k":"mandel cotton", "sub":"mandel cotton masri", "p":15, "c":"White", "a":"#FFFFFF", "b":"#EEEEEE", "code":"FZ-101", "s":20, "t":"Cotton Scarf"},
-    {"n":"Khalije", "k":"mandel cotton", "sub":"mandel cotton khalije", "p":18, "c":"Beige", "a":"#F5F5DC", "b":"#D4B896", "code":"FZ-102", "s":15, "t":"Cotton Scarf"},
-    {"n":"Maarak Turkey", "k":"mandel cotton", "sub":"mandil cotton maarak turkey", "p":20, "c":"Black", "a":"#000000", "b":"#333333", "code":"FZ-103", "s":10, "t":"Cotton Scarf"},
-    {"n":"Modal Seda", "k":"mandel cotton", "sub":"mandel cotton modal seda", "p":22, "c":"Rose", "a":"#FFC0CB", "b":"#E8A0B0", "code":"FZ-104", "s":12, "t":"Cotton Scarf"},
-    {"n":"Modal Maarak", "k":"mandel cotton", "sub":"mandel cotton modal maarak", "p":25, "c":"Blue", "a":"#0000FF", "b":"#00008B", "code":"FZ-105", "s":8, "t":"Cotton Scarf"},
-    {"n":"Khalije Strass", "k":"mandel cotton", "sub":"mandel cotton khalije strass", "p":30, "c":"Silver", "a":"#C0C0C0", "b":"#808080", "code":"FZ-106", "s":5, "t":"Cotton Scarf"},
-    {"n":"Khalije Mtaraz", "k":"mandel cotton", "sub":"mandel cotton khalije mtaraz", "p":28, "c":"Turquoise", "a":"#40E0D0", "b":"#008080", "code":"FZ-107", "s":7, "t":"Cotton Scarf"},
-    {"n":"Jearsy Maarak", "k":"mandel cotton", "sub":"mandel cotton jearsy maarak", "p":18, "c":"Red", "a":"#FF0000", "b":"#8B0000", "code":"FZ-108", "s":25, "t":"Cotton Scarf"}
+    {"n":"Mandel Cotton Masri", "k":"Cotton", "sub":"Masri", "p":15, "c":"", "a":"#F5E9D3", "b":"#D4B896", "code":"FZ-001", "s":50, "t":"Cotton Scarf"},
+    {"n":"Mandel Cotton Khalije", "k":"Cotton", "sub":"Khalije", "p":15, "c":"", "a":"#E8A0B0", "b":"#A54C6E", "code":"FZ-002", "s":50, "t":"Cotton Scarf"},
+    {"n":"Mandil Cotton Maarak Turkey", "k":"Cotton", "sub":"Maarak Turkey", "p":15, "c":"", "a":"#3D9970", "b":"#1B4332", "code":"FZ-003", "s":50, "t":"Cotton Scarf"},
+    {"n":"Mandel Cotton Modal Seda", "k":"Cotton Modal", "sub":"Seda", "p":15, "c":"", "a":"#4A7CB5", "b":"#1E3A5F", "code":"FZ-004", "s":50, "t":"Cotton Modal Scarf"},
+    {"n":"Mandel Cotton Modal Maarak", "k":"Cotton Modal", "sub":"Maarak", "p":15, "c":"", "a":"#D4AF37", "b":"#8B6914", "code":"FZ-005", "s":50, "t":"Cotton Modal Scarf"},
+    {"n":"Mandel Cotton Khalije Strass", "k":"Cotton", "sub":"Khalije Strass", "p":15, "c":"", "a":"#C0C0C0", "b":"#808080", "code":"FZ-006", "s":50, "t":"Cotton Scarf"},
+    {"n":"Mandel Cotton Khalije Mtaraz", "k":"Cotton", "sub":"Khalije Mtaraz", "p":15, "c":"", "a":"#40E0D0", "b":"#008080", "code":"FZ-007", "s":50, "t":"Cotton Scarf"},
+    {"n":"Mandel Cotton Jearsy Maara2", "k":"Cotton Jearsy", "sub":"Maara2", "p":15, "c":"", "a":"#FF0000", "b":"#8B0000", "code":"FZ-008", "s":50, "t":"Cotton Jearsy Scarf"},
+    {"n":"Mandel Cotton Mdala3", "k":"Cotton", "sub":"Mdala3", "p":15, "c":"", "a":"#008000", "b":"#004d00", "code":"FZ-009", "s":50, "t":"Cotton Scarf"},
+    {"n":"Mandel Crep Seda", "k":"Crep", "sub":"Seda", "p":15, "c":"", "a":"#800080", "b":"#4B0082", "code":"FZ-010", "s":50, "t":"Crep Scarf"},
+    {"n":"Mandel Crep Senara", "k":"Crep", "sub":"Senara", "p":15, "c":"", "a":"#D4AF37", "b":"#8B6914", "code":"FZ-011", "s":50, "t":"Crep Scarf"},
+    {"n":"Mandel Crep Kashkash", "k":"Crep", "sub":"Kashkash", "p":15, "c":"", "a":"#000080", "b":"#000033", "code":"FZ-012", "s":50, "t":"Crep Scarf"},
+    {"n":"Mandel Crep Strass", "k":"Crep", "sub":"Strass", "p":15, "c":"", "a":"#E0E0E0", "b":"#A0A0A0", "code":"FZ-013", "s":50, "t":"Crep Scarf"},
+    {"n":"Mandel Crep M3ara2 Strass", "k":"Crep", "sub":"M3ara2 Strass", "p":15, "c":"", "a":"#FF69B4", "b":"#C71585", "code":"FZ-014", "s":50, "t":"Crep Scarf"},
+    {"n":"Mandel Crep M3ara2", "k":"Crep", "sub":"M3ara2", "p":15, "c":"", "a":"#FFA500", "b":"#FF8C00", "code":"FZ-015", "s":50, "t":"Crep Scarf"},
+    {"n":"Mandel Crep Mawaj", "k":"Crep", "sub":"Mawaj", "p":15, "c":"", "a":"#50C878", "b":"#2E8B57", "code":"FZ-016", "s":50, "t":"Crep Scarf"},
+    {"n":"Mandel Crep Me5mal", "k":"Crep", "sub":"Me5mal", "p":15, "c":"", "a":"#800020", "b":"#4A0010", "code":"FZ-017", "s":50, "t":"Crep Scarf"},
+    {"n":"Mandel Crep Moher", "k":"Crep", "sub":"Moher", "p":15, "c":"", "a":"#808080", "b":"#404040", "code":"FZ-018", "s":50, "t":"Crep Scarf"},
+    {"n":"Mandel Kashmer Seda", "k":"Kashmer", "sub":"Seda", "p":25, "c":"", "a":"#FFFFF0", "b":"#E0D8C0", "code":"FZ-019", "s":50, "t":"Kashmer Scarf"},
+    {"n":"Mandel Kashmer Strass", "k":"Kashmer", "sub":"Strass", "p":25, "c":"", "a":"#C0C0C0", "b":"#909090", "code":"FZ-020", "s":50, "t":"Kashmer Scarf"},
+    {"n":"Mandel Kashmer Kuwaiti", "k":"Kashmer", "sub":"Kuwaiti", "p":25, "c":"", "a":"#111111", "b":"#444444", "code":"FZ-021", "s":50, "t":"Kashmer Scarf"},
+    {"n":"Mandel Kashmer France", "k":"Kashmer", "sub":"France", "p":25, "c":"", "a":"#1E90FF", "b":"#0000CD", "code":"FZ-022", "s":50, "t":"Kashmer Scarf"},
+    {"n":"Mandel Organza Seda", "k":"Organza", "sub":"Seda", "p":20, "c":"", "a":"#F8F8FF", "b":"#DCDCDC", "code":"FZ-023", "s":50, "t":"Organza Scarf"},
+    {"n":"Mandel Organza Mawaj", "k":"Organza", "sub":"Mawaj", "p":20, "c":"", "a":"#008080", "b":"#004040", "code":"FZ-024", "s":50, "t":"Organza Scarf"},
+    {"n":"Mandel Organza Strass", "k":"Organza", "sub":"Strass", "p":20, "c":"", "a":"#B76E79", "b":"#8B4A55", "code":"FZ-025", "s":50, "t":"Organza Scarf"},
+    {"n":"Mandel Inci Sahra Seda", "k":"Inci Sahra", "sub":"Seda", "p":30, "c":"", "a":"#C2B280", "b":"#9E8C62", "code":"FZ-026", "s":50, "t":"Inci Sahra Scarf"},
+    {"n":"Mandel Inci Sahra M2alam", "k":"Inci Sahra", "sub":"M2alam", "p":30, "c":"", "a":"#8B4513", "b":"#5C2E0B", "code":"FZ-027", "s":50, "t":"Inci Sahra Scarf"},
+    {"n":"Mandel Farasha Khalije Rainbow", "k":"Farasha Khalije", "sub":"Rainbow", "p":35, "c":"", "a":"#FF0000", "b":"#0000FF", "code":"FZ-028", "s":50, "t":"Farasha Scarf"},
+    {"n":"Mandel Farasha Khalije Aswd", "k":"Farasha Khalije", "sub":"Aswd", "p":35, "c":"", "a":"#000000", "b":"#222222", "code":"FZ-029", "s":50, "t":"Farasha Scarf"},
+    {"n":"Mandel Farasha Khalije Strass", "k":"Farasha Khalije", "sub":"Strass", "p":35, "c":"", "a":"#D3D3D3", "b":"#A9A9A9", "code":"FZ-030", "s":50, "t":"Farasha Scarf"}
   ]
 }
 </script>
@@ -430,7 +451,7 @@ const DEFAULT_SHIPPING = { Beirut: 4, 'Mount Lebanon': 5, North: 6, South: 6, Be
   } catch (err) { console.warn('settings failed:', err); }
 
   applySettings();
-  renderBestSellers(); // استدعاء دالة عرض الأكثر مبيعاً
+  renderBestSellers(); 
   buildChips();
   buildAreaOptions();
   render();
@@ -447,9 +468,8 @@ const DEFAULT_SHIPPING = { Beirut: 4, 'Mount Lebanon': 5, North: 6, South: 6, Be
   } catch(e) {}
 })();
 
-/* ===== دالة عرض قسم Best Sellers (سحب بالإصبع) ===== */
 function renderBestSellers() {
-  const topProducts = state.products.slice(0, 4); // عرض 4 منتجات
+  const topProducts = state.products.slice(0, 4); 
   if (topProducts.length === 0) return;
 
   const html = topProducts.map(p => {
@@ -457,7 +477,7 @@ function renderBestSellers() {
       <div class="bs-card">
         <button class="bs-fav" aria-label="Favorite">♡</button>
         <div data-open="${esc(p.code)}" style="cursor:pointer">
-          ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" class="bs-img">` : `<div style="height:280px;background:linear-gradient(145deg,${p.a},${p.b});border-radius:8px;margin-bottom:1rem" class="bs-img"></div>`}
+          ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" class="bs-img">` : `<div class="bs-fallback bs-img" style="background:linear-gradient(145deg,${p.a},${p.b})">🖼️</div>`}
           <h3>${esc(p.n)}</h3>
           <p>${esc(p.t || p.sub || '')}</p>
         </div>
@@ -474,22 +494,19 @@ function renderBestSellers() {
     e.stopPropagation();
     const card = b.closest('.bs-card');
     const img = card.querySelector('.bs-img');
-    if(img) flyToCart(img); // تشغيل الأنيميشن
+    if(img) flyToCart(img); 
     addToCart(b.dataset.add, 1);
   }));
 }
-/* =================================== */
 
-/* ===== دالة أنيميشن الطيران للسلة ===== */
 function flyToCart(imgElement) {
-  if (!imgElement || imgElement.tagName !== 'IMG') return;
+  if (!imgElement) return;
   const cartBtn = $('#cart-btn');
   if (!cartBtn) return;
 
   const startRect = imgElement.getBoundingClientRect();
   const endRect = cartBtn.getBoundingClientRect();
 
-  // إنشاء نسخة من الصورة
   const clone = imgElement.cloneNode();
   clone.style.position = 'fixed';
   clone.style.top = startRect.top + 'px';
@@ -498,16 +515,17 @@ function flyToCart(imgElement) {
   clone.style.height = startRect.height + 'px';
   clone.style.zIndex = '9999';
   clone.style.pointerEvents = 'none';
-  clone.style.transition = 'all 0.8s cubic-bezier(0.25, 1, 0.5, 1)'; // حركة ناعمة
-  clone.style.borderRadius = '50%'; // يتحول لشكل دائري وهو يطير
+  clone.style.transition = 'all 0.8s cubic-bezier(0.25, 1, 0.5, 1)';
+  clone.style.borderRadius = '50%';
   clone.style.opacity = '0.8';
+  if (imgElement.tagName !== 'IMG') {
+    clone.style.display = 'grid'; clone.style.placeItems = 'center'; clone.style.fontSize = '2rem';
+    clone.style.background = imgElement.style.background;
+  }
 
   document.body.appendChild(clone);
-
-  // إجبار المتصفح على قراءة التغييرات قبل بدء الحركة
   void clone.offsetWidth;
 
-  // حساب نقطة الوصول (مركز زر السلة)
   const destX = endRect.left + (endRect.width / 2) - 15;
   const destY = endRect.top + (endRect.height / 2) - 15;
 
@@ -517,12 +535,8 @@ function flyToCart(imgElement) {
   clone.style.height = '30px';
   clone.style.opacity = '0';
 
-  // إزالة الصورة بعد انتهاء الأنيميشن
-  setTimeout(() => {
-    clone.remove();
-  }, 800);
+  setTimeout(() => { clone.remove(); }, 800);
 }
-/* =================================== */
 
 function applySettings() {
   const s = state.settings || {};
@@ -637,7 +651,7 @@ function render() {
         <div class="sw" data-open="${esc(p.code)}" role="button" tabindex="0" aria-label="View ${esc(p.n)}">
           ${p.badge ? `<span class="bdg">${esc(p.badge)}</span>` : ''}
           <button class="fav" aria-pressed="${isFav}" data-fav="${esc(p.code)}" aria-label="Favorite">${isFav ? '♥' : '♡'}</button>
-          ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy" class="card-img">` : ''}
+          ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy" class="card-img">` : `<div class="card-img" style="width:100%;height:100%;display:grid;place-items:center;font-size:2rem;color:rgba(255,255,255,0.4)">🖼️</div>`}
         </div>
         <div class="info">
           <h3 data-open="${esc(p.code)}">${esc(p.n)}</h3>
@@ -666,7 +680,7 @@ function render() {
     const q = parseInt($(`[data-qty="${b.dataset.add}"] output`).textContent) || 1;
     const card = b.closest('.card');
     const img = card.querySelector('.card-img');
-    if(img) flyToCart(img); // تشغيل الأنيميشن للسلة الرئيسية أيضاً
+    if(img) flyToCart(img); 
     addToCart(b.dataset.add, q);
   }));
   $$('[data-inc]').forEach(b => b.addEventListener('click', () => {
@@ -790,7 +804,7 @@ function openDetails(code) {
     <div class="cart-head"><h2>${esc(p.n)}</h2><button type="button" class="cart-x" id="dt-x" aria-label="Close">×</button></div>
     <div class="dt-g" style="margin:1rem 0">
       <div style="aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,${esc(p.a || '#ccc')},${esc(p.b || '#999')})">
-        ${p.img ? `<img src="${esc(p.img)}" alt="" style="width:100%;height:100%;object-fit:cover">` : ''}
+        ${p.img ? `<img src="${esc(p.img)}" alt="" style="width:100%;height:100%;object-fit:cover">` : `<div style="width:100%;height:100%;display:grid;place-items:center;font-size:3rem;color:rgba(255,255,255,0.4)">🖼️</div>`}
       </div>
       <p style="color:var(--muted)">${esc(p.t || '')}</p>
       <p style="font-weight:700;font-size:1.3rem;color:#fff">${fmt(p.p)}</p>

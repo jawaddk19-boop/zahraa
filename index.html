@@ -41,29 +41,52 @@ section{padding:3rem 0}
 h2{font:400 clamp(1.8rem,3.6vw,2.5rem)/1.1 var(--serif);margin:0 0 .5rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8);}
 .sub{color:var(--muted);margin:0 0 1.6rem;max-width:52ch;text-shadow:0 1px 5px rgba(0,0,0,.8);}
 
-/* ===== قسم Best Sellers الجديد (فقط) ===== */
-#best-sellers { padding: 5rem 1.25rem; background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
-#best-sellers h2 { text-align: center; margin-bottom: 3rem; font-size: 3rem; }
-.bs-carousel { display: flex; justify-content: center; align-items: center; position: relative; max-width: 1000px; margin: 0 auto; height: 500px; }
-.bs-card { background: #fff; color: #111; width: 300px; border-radius: 4px; padding: 1.5rem; box-shadow: 0 15px 35px rgba(0,0,0,0.3); position: absolute; transition: all 0.4s ease; cursor: pointer; }
-.bs-card img { width: 100%; height: 250px; object-fit: cover; margin-bottom: 1rem; border-radius: 2px; }
-.bs-card h3 { font: 400 1.6rem var(--serif); margin: 0 0 .5rem; color: #111; }
-.bs-card p { color: #666; font-size: .9rem; margin: 0 0 1rem; }
-.bs-card .bs-price { font-size: 1.4rem; font-weight: 600; color: #111; display: flex; justify-content: space-between; align-items: center; }
-.bs-card .bs-btn { display: block; width: 100%; text-align: center; background: transparent; border: 1px solid #111; color: #111; padding: .8rem; margin-top: 1rem; font-weight: 600; text-transform: uppercase; font-size: .8rem; cursor: pointer; transition: all .2s; }
-.bs-card .bs-btn:hover { background: #111; color: #fff; }
-.bs-fav { position: absolute; top: 2rem; right: 2rem; width: 2.5rem; height: 2.5rem; background: #fff; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: none; cursor: pointer; font-size: 1.2rem; }
-
-/* تموضع الكروت (المنتصف أكبر، والجانبية مائلة) */
-.bs-card.center { z-index: 3; transform: translateX(0) scale(1.05); }
-.bs-card.left { z-index: 2; transform: translateX(-220px) rotate(-5deg) scale(0.9); opacity: 0.9; }
-.bs-card.right { z-index: 2; transform: translateX(220px) rotate(5deg) scale(0.9); opacity: 0.9; }
-
-@media (max-width: 900px) {
-  .bs-carousel { height: auto; display: flex; flex-direction: column; gap: 2rem; }
-  .bs-card { position: relative; transform: none !important; width: 100%; max-width: 350px; opacity: 1 !important; }
-  .bs-card.center { transform: none !important; }
+/* ===== قسم Best Sellers (سحب بالإصبع + زجاجي) ===== */
+#best-sellers { padding: 4rem 0; overflow: hidden; position: relative; }
+#best-sellers h2 { text-align: center; margin-bottom: 2rem; font-size: 2.5rem; }
+.bs-scroll-container { 
+  display: flex; 
+  gap: 1.5rem; 
+  overflow-x: auto; 
+  padding: 1rem 1.25rem 3rem 1.25rem; 
+  scroll-snap-type: x mandatory; 
+  scrollbar-width: none; /* فايرفوكس */
+  -ms-overflow-style: none;  /* IE */
+  max-width: 1120px;
+  margin: 0 auto;
 }
+.bs-scroll-container::-webkit-scrollbar { display: none; } /* كروم وسفاري */
+
+.bs-card { 
+  flex: 0 0 280px; 
+  scroll-snap-align: center; 
+  background: var(--surface); 
+  border: 1px solid var(--line); 
+  border-radius: 16px; 
+  padding: 1.2rem; 
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  position: relative;
+  transition: transform .3s ease, border-color .3s ease;
+  display: flex;
+  flex-direction: column;
+}
+.bs-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.4); }
+.bs-card img { width: 100%; height: 280px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem; cursor: pointer; }
+.bs-card h3 { font: 400 1.4rem var(--serif); margin: 0 0 .3rem; color: #fff; cursor: pointer; }
+.bs-card p { color: var(--muted); font-size: .9rem; margin: 0 0 1rem; }
+.bs-card .bs-price { font-size: 1.2rem; font-weight: 600; color: var(--accent); margin-bottom: 1rem; }
+.bs-card .bs-btn { 
+  display: block; width: 100%; text-align: center; 
+  background: var(--accent); color: var(--on-btn); 
+  border: none; padding: .8rem; 
+  font-weight: 600; text-transform: uppercase; font-size: .85rem; 
+  cursor: pointer; transition: all .2s; margin-top: auto; border-radius: 8px;
+}
+.bs-card .bs-btn:hover { background: #fff; }
+.bs-fav { position: absolute; top: 1.8rem; right: 1.8rem; width: 2.2rem; height: 2.2rem; background: rgba(0,0,0,0.5); border-radius: 50%; display: grid; place-items: center; border: none; cursor: pointer; font-size: 1.1rem; color:#fff; backdrop-filter: blur(5px); }
+
 /* ========================================== */
 
 .scanner,.about{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.6rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.6rem;margin:0 0 1.8rem;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,0.3);}
@@ -136,7 +159,7 @@ footer{background:rgba(0,0,0,.8);border-top:1px solid var(--line);padding:2rem 0
 .cart-btn{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .cart-btn.bump{animation:bump .5s ease}
 
-/* ===== الشريط الجانبي الفخم للسلة ===== */
+/* الشريط الجانبي الفخم للسلة */
 .cart-bd{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:100;display:none;opacity:0;transition:opacity .3s ease;}
 .cart-bd.open{display:flex;justify-content:flex-end;opacity:1;animation:fadein .3s ease}
 .cart-panel{background:rgba(15,15,15,0.95);border-left:1px solid rgba(255,255,255,0.1);color:#fff;width:min(450px,100%);height:100%;display:flex;flex-direction:column;padding:calc(1.5rem + env(safe-area-inset-top,0px)) 1.5rem calc(1.5rem + env(safe-area-inset-bottom,0px));overflow-y:auto;box-shadow:-20px 0 50px rgba(0,0,0,0.5);animation:slidein .3s ease;}
@@ -175,6 +198,7 @@ footer{background:rgba(0,0,0,.8);border-top:1px solid var(--line);padding:2rem 0
 
 .dt-g{display:grid;gap:.5rem}.dt-g img{width:100%;border-radius:12px;display:block}
 
+/* Animations */
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes down{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
@@ -220,12 +244,12 @@ header{animation:down .6s ease both}
     </div>
   </section>
 
-  <!-- قسم Best Sellers الذي طلبته -->
+  <!-- قسم Best Sellers الجديد (سحب + زجاجي) -->
   <section id="best-sellers">
     <div class="wrap">
       <h2>Best Sellers</h2>
-      <div class="bs-carousel" id="bs-carousel">
-        <!-- سيتم توليد الكروت هنا بواسطة الجافاسكريبت -->
+      <div class="bs-scroll-container" id="bs-container">
+        <!-- سيتم توليد الكروت هنا -->
       </div>
     </div>
   </section>
@@ -342,7 +366,6 @@ header{animation:down .6s ease both}
   </div>
 </footer>
 
-<!-- البيانات المحدثة بالمنتجات الثمانية التي طلبتها -->
 <script type="application/json" id="site-data">
 {
   "products": [
@@ -424,38 +447,80 @@ const DEFAULT_SHIPPING = { Beirut: 4, 'Mount Lebanon': 5, North: 6, South: 6, Be
   } catch(e) {}
 })();
 
-/* ===== دالة عرض قسم Best Sellers ===== */
+/* ===== دالة عرض قسم Best Sellers (سحب بالإصبع) ===== */
 function renderBestSellers() {
-  // نأخذ أول 3 منتجات لعرضها
-  const topProducts = state.products.slice(0, 3);
+  const topProducts = state.products.slice(0, 4); // عرض 4 منتجات
   if (topProducts.length === 0) return;
 
-  const html = topProducts.map((p, index) => {
-    const positionClass = index === 1 ? 'center' : (index === 0 ? 'left' : 'right');
+  const html = topProducts.map(p => {
     return `
-      <div class="bs-card ${positionClass}">
+      <div class="bs-card">
         <button class="bs-fav" aria-label="Favorite">♡</button>
         <div data-open="${esc(p.code)}" style="cursor:pointer">
-          ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}">` : `<div style="height:250px;background:linear-gradient(145deg,${p.a},${p.b});border-radius:2px;margin-bottom:1rem"></div>`}
+          ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" class="bs-img">` : `<div style="height:280px;background:linear-gradient(145deg,${p.a},${p.b});border-radius:8px;margin-bottom:1rem" class="bs-img"></div>`}
           <h3>${esc(p.n)}</h3>
           <p>${esc(p.t || p.sub || '')}</p>
         </div>
-        <div class="bs-price">
-          <span>${fmt(p.p)}</span>
-        </div>
-        <button class="bs-btn" data-add="${esc(p.code)}">Add to bag</button>
+        <div class="bs-price">${fmt(p.p)}</div>
+        <button class="bs-btn" data-add="${esc(p.code)}">Add to cart</button>
       </div>
     `;
   }).join('');
 
-  $('#bs-carousel').innerHTML = html;
+  $('#bs-container').innerHTML = html;
 
-  // ربط الأزرار
   $$('.bs-card [data-open]').forEach(el => el.addEventListener('click', () => openDetails(el.dataset.open)));
   $$('.bs-card .bs-btn').forEach(b => b.addEventListener('click', (e) => {
     e.stopPropagation();
+    const card = b.closest('.bs-card');
+    const img = card.querySelector('.bs-img');
+    if(img) flyToCart(img); // تشغيل الأنيميشن
     addToCart(b.dataset.add, 1);
   }));
+}
+/* =================================== */
+
+/* ===== دالة أنيميشن الطيران للسلة ===== */
+function flyToCart(imgElement) {
+  if (!imgElement || imgElement.tagName !== 'IMG') return;
+  const cartBtn = $('#cart-btn');
+  if (!cartBtn) return;
+
+  const startRect = imgElement.getBoundingClientRect();
+  const endRect = cartBtn.getBoundingClientRect();
+
+  // إنشاء نسخة من الصورة
+  const clone = imgElement.cloneNode();
+  clone.style.position = 'fixed';
+  clone.style.top = startRect.top + 'px';
+  clone.style.left = startRect.left + 'px';
+  clone.style.width = startRect.width + 'px';
+  clone.style.height = startRect.height + 'px';
+  clone.style.zIndex = '9999';
+  clone.style.pointerEvents = 'none';
+  clone.style.transition = 'all 0.8s cubic-bezier(0.25, 1, 0.5, 1)'; // حركة ناعمة
+  clone.style.borderRadius = '50%'; // يتحول لشكل دائري وهو يطير
+  clone.style.opacity = '0.8';
+
+  document.body.appendChild(clone);
+
+  // إجبار المتصفح على قراءة التغييرات قبل بدء الحركة
+  void clone.offsetWidth;
+
+  // حساب نقطة الوصول (مركز زر السلة)
+  const destX = endRect.left + (endRect.width / 2) - 15;
+  const destY = endRect.top + (endRect.height / 2) - 15;
+
+  clone.style.top = destY + 'px';
+  clone.style.left = destX + 'px';
+  clone.style.width = '30px';
+  clone.style.height = '30px';
+  clone.style.opacity = '0';
+
+  // إزالة الصورة بعد انتهاء الأنيميشن
+  setTimeout(() => {
+    clone.remove();
+  }, 800);
 }
 /* =================================== */
 
@@ -572,7 +637,7 @@ function render() {
         <div class="sw" data-open="${esc(p.code)}" role="button" tabindex="0" aria-label="View ${esc(p.n)}">
           ${p.badge ? `<span class="bdg">${esc(p.badge)}</span>` : ''}
           <button class="fav" aria-pressed="${isFav}" data-fav="${esc(p.code)}" aria-label="Favorite">${isFav ? '♥' : '♡'}</button>
-          ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">` : ''}
+          ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy" class="card-img">` : ''}
         </div>
         <div class="info">
           <h3 data-open="${esc(p.code)}">${esc(p.n)}</h3>
@@ -599,6 +664,9 @@ function render() {
   $$('[data-open]').forEach(el => el.addEventListener('click', () => openDetails(el.dataset.open)));
   $$('[data-add]').forEach(b => b.addEventListener('click', () => {
     const q = parseInt($(`[data-qty="${b.dataset.add}"] output`).textContent) || 1;
+    const card = b.closest('.card');
+    const img = card.querySelector('.card-img');
+    if(img) flyToCart(img); // تشغيل الأنيميشن للسلة الرئيسية أيضاً
     addToCart(b.dataset.add, q);
   }));
   $$('[data-inc]').forEach(b => b.addEventListener('click', () => {
@@ -930,3 +998,4 @@ $('#cart-send').addEventListener('click', async e => {
 </script>
 </body>
 </html>
+```

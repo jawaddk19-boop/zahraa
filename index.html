@@ -15,8 +15,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--sans
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
-
-/* الهيدر الزجاجي */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--hbg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
 .brand{font:400 1.45rem/1 var(--serif);text-decoration:none;display:flex;align-items:baseline;gap:.6rem;color:#fff;}
@@ -29,7 +27,6 @@ nav a:hover{color:#fff}
 .btn:active{transform:scale(.97)}
 .btn.ghost{background:rgba(255,255,255,0.1);color:#fff;border:1.5px solid var(--line);backdrop-filter:blur(5px);}
 
-/* الخلفية الثابتة (Full Screen Video) */
 #bg-video,#bg-image{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-2;pointer-events:none}
 .vid-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:-1;pointer-events:none;backdrop-filter:blur(2px);}
 
@@ -44,7 +41,6 @@ section{padding:3rem 0}
 h2{font:400 clamp(1.8rem,3.6vw,2.5rem)/1.1 var(--serif);margin:0 0 .5rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8);}
 .sub{color:var(--muted);margin:0 0 1.6rem;max-width:52ch;text-shadow:0 1px 5px rgba(0,0,0,.8);}
 
-/* تصميم الصندوق الزجاجي (Scanner & About) */
 .scanner,.about{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.6rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.6rem;margin:0 0 1.8rem;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,0.3);}
 .about{grid-template-columns:1fr 1fr;padding:2.5rem;gap:3rem;}
 
@@ -67,7 +63,6 @@ h2{font:400 clamp(1.8rem,3.6vw,2.5rem)/1.1 var(--serif);margin:0 0 .5rem;color:#
 .chip[aria-pressed="true"]{background:var(--ink);color:#111;border-color:var(--ink)}
 .chip:hover{transform:translateY(-2px)}
 
-/* كروت المنتجات الزجاجية */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,0.2);}
 .card[hidden]{display:none}
@@ -91,23 +86,19 @@ h2{font:400 clamp(1.8rem,3.6vw,2.5rem)/1.1 var(--serif);margin:0 0 .5rem;color:#
 .fav{position:absolute;top:.4rem;right:.4rem;z-index:1;border:0;background:rgba(0,0,0,.5);color:#fff;width:2rem;height:2rem;border-radius:50%;font-size:1.1rem;cursor:pointer;transition:transform .2s;backdrop-filter:blur(5px);}
 .fav[aria-pressed="true"]{background:#E3BC66;color:#111}
 
-/* شريط البحث */
 .tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
 .tools input,.tools select{flex:1;min-width:140px;padding:.65rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:#fff;font:inherit;backdrop-filter:blur(10px);}
 .tools input::placeholder{color:rgba(255,255,255,0.6)}
 .count{color:var(--muted);margin:.8rem 0 1.2rem;text-shadow:0 1px 5px rgba(0,0,0,.8);}
 
-/* About Section */
 .facts{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
 .facts li{padding-left:1.1rem;border-left:3px solid var(--gold);color:var(--muted);}
 .facts b{display:block;color:#fff;}
 
-/* FAQ */
 #faq details{border-bottom:1px solid var(--line);padding:.8rem 0}
 #faq summary{cursor:pointer;font-weight:600;color:#fff;}
 #faq p{margin:.5rem 0 0;color:var(--muted)}
 
-/* Footer & Floating Buttons */
 footer{background:rgba(0,0,0,.8);border-top:1px solid var(--line);padding:2rem 0 2.5rem;color:var(--muted);backdrop-filter:blur(10px);}
 .foot{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between}
 .foot a{color:#fff;text-decoration:none;}
@@ -116,7 +107,6 @@ footer{background:rgba(0,0,0,.8);border-top:1px solid var(--line);padding:2rem 0
 .cart-btn{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .cart-btn.bump{animation:bump .5s ease}
 
-/* Cart & Modals */
 .cart-bd{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:70;display:none}
 .cart-bd.open{display:flex;justify-content:flex-end;animation:fadein .25s ease}
 .cart-bd.open .cart-panel{animation:slidein .3s ease}
@@ -140,7 +130,6 @@ footer{background:rgba(0,0,0,.8);border-top:1px solid var(--line);padding:2rem 0
 .co-err{color:#FF8A80;font-weight:500;margin:0;min-height:1.2em;font-size:.85rem}
 .dt-g{display:grid;gap:.5rem}.dt-g img{width:100%;border-radius:12px;display:block}
 
-/* Animations */
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes down{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
@@ -187,6 +176,7 @@ header{animation:down .6s ease both}
   <section id="shop" class="wrap">
     <h2>Find your colour</h2>
     <p class="sub">Upload a photo of a piece of clothing and we’ll match it to our closest scarf shade, or pick a colour by hand below.</p>
+    
     <div class="scanner" id="scan">
       <div class="preview" id="preview" role="button" tabindex="0" aria-label="Photo preview. Tap to sample a colour.">
         <canvas id="canvas" width="480" height="600"></canvas>
@@ -214,7 +204,8 @@ header{animation:down .6s ease both}
       <button type="button" class="btn ghost" id="fav-only" aria-pressed="false" style="background:rgba(255,255,255,0.1)">♡ Favourites</button>
     </div>
     
-    <div class="chips" id="cats" role="group" aria-label="Filter by style" style="margin-bottom:.8rem"></div>
+    <div class="chips" id="cats" role="group" aria-label="Filter by Fabric" style="margin-bottom:.8rem"></div>
+    <div class="chips" id="sub-chips" role="group" aria-label="Filter by Design" style="margin-bottom:.8rem;display:none;"></div>
     <div class="chips" id="chips" role="group" aria-label="Filter by colour"></div>
     <p class="count" id="count" aria-live="polite">Loading…</p>
     <div class="grid" id="grid"></div>
@@ -286,7 +277,7 @@ header{animation:down .6s ease both}
   </div>
 </footer>
 
-<script type="application/json" id="site-data">{"products":[{"n":"KASH5A","t":"Silk esarp","k":"Esarp","p":45,"c":"Turquoise","a":"#16B8AB","b":"#0A5E6B","code":"FZ-001","s":12,"order":0},{"n":"MANDIL-CT","t":"Mandil cotton","k":"Mandil","p":30,"c":"Ivory","a":"#F5E9D3","b":"#D4B896","code":"FZ-002","s":20,"order":1},{"n":"KHALIJI-R","t":"Khaliji silk","k":"Khaliji","p":55,"c":"Rose","a":"#E8A0B0","b":"#A54C6E","code":"FZ-003","s":8,"order":2}]}</script>
+<script type="application/json" id="site-data">{"products":[{"n":"KASH5A","t":"Silk esarp","k":"Esarp","p":45,"c":"Turquoise","a":"#16B8AB","b":"#0A5E6B","code":"FZ-001","s":12},{"n":"MANDIL-CT","t":"Mandil cotton","k":"Mandil","p":30,"c":"Ivory","a":"#F5E9D3","b":"#D4B896","code":"FZ-002","s":20},{"n":"KHALIJI-R","t":"Khaliji silk","k":"Khaliji","p":55,"c":"Rose","a":"#E8A0B0","b":"#A54C6E","code":"FZ-003","s":8}]}</script>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -307,12 +298,16 @@ const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const fmt = n => '$' + (Math.round(n*100)/100).toFixed(2).replace(/\.00$/, '');
 
+let storedCart = [];
+try { storedCart = JSON.parse(localStorage.getItem('fz-cart') || '[]'); } catch(e) {}
+if (!Array.isArray(storedCart)) storedCart = [];
+
 const state = {
   products: [],
   settings: {},
-  cart: JSON.parse(localStorage.getItem('fz-cart') || '[]'),
+  cart: storedCart,
   favs: new Set(JSON.parse(localStorage.getItem('fz-favs') || '[]')),
-  color: '', cat: '', q: '', sort: '', favOnly: false,
+  color: '', cat: '', sub: '', q: '', sort: '', favOnly: false,
   scanned: null
 };
 
@@ -321,8 +316,7 @@ const DEFAULT_SHIPPING = { Beirut: 4, 'Mount Lebanon': 5, North: 6, South: 6, Be
 (async () => {
   try {
     const snap = await db.collection('products').get();
-    state.products = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    state.products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
   } catch (err) { console.warn('products failed:', err); }
   if (!state.products.length) {
     try { state.products = JSON.parse($('#site-data').textContent).products; } catch(e) { state.products = []; }
@@ -341,8 +335,7 @@ const DEFAULT_SHIPPING = { Beirut: 4, 'Mount Lebanon': 5, North: 6, South: 6, Be
 
   try {
     db.collection('products').onSnapshot(snap => {
-      const list = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       if (list.length) { state.products = list; buildChips(); render(); }
     });
     db.doc('settings/site').onSnapshot(doc => {
@@ -379,7 +372,6 @@ function applySettings() {
 
   $('#yr').textContent = new Date().getFullYear();
 
-  // Background Media
   const videoEl = $('#bg-video');
   const imgEl = $('#bg-image');
   if (s.heroVideo) {
@@ -404,10 +396,34 @@ function buildChips() {
   ).join('');
   $$('#cats .chip').forEach(b => b.addEventListener('click', () => {
     state.cat = state.cat === b.dataset.cat ? '' : b.dataset.cat;
+    state.sub = ''; 
+    state.color = ''; 
     buildChips(); render();
   }));
 
-  const colors = [...new Map(state.products.filter(p => p.c).map(p => [p.c, p])).values()];
+  const subs = [...new Set(state.products.filter(p => state.cat ? p.k === state.cat : false).map(p => p.sub).filter(Boolean))];
+  const subBox = $('#sub-chips');
+  if (state.cat && subs.length > 0) {
+    subBox.style.display = 'flex';
+    subBox.innerHTML = subs.map(s =>
+      `<button class="chip" style="border-color:var(--accent);" data-sub="${esc(s)}" aria-pressed="${state.sub === s ? 'true' : 'false'}">${esc(s)}</button>`
+    ).join('');
+    $$('#sub-chips .chip').forEach(b => b.addEventListener('click', () => {
+      state.sub = state.sub === b.dataset.sub ? '' : b.dataset.sub;
+      state.color = ''; 
+      buildChips(); render();
+    }));
+  } else {
+    subBox.style.display = 'none';
+    subBox.innerHTML = '';
+    state.sub = '';
+  }
+
+  let availableProds = state.products;
+  if (state.cat) availableProds = availableProds.filter(p => p.k === state.cat);
+  if (state.sub) availableProds = availableProds.filter(p => p.sub === state.sub);
+  
+  const colors = [...new Map(availableProds.filter(p => p.c).map(p => [p.c, p])).values()];
   $('#chips').innerHTML = colors.map(p =>
     `<button class="chip" data-color="${esc(p.c)}" aria-pressed="${state.color === p.c ? 'true' : 'false'}"><i style="--c:${esc(p.a)}"></i>${esc(p.c)}</button>`
   ).join('');
@@ -421,6 +437,7 @@ function render() {
   let list = state.products.slice();
   if (state.color) list = list.filter(p => p.c === state.color);
   if (state.cat) list = list.filter(p => p.k === state.cat);
+  if (state.sub) list = list.filter(p => p.sub === state.sub); 
   if (state.q) {
     const q = state.q.toLowerCase();
     list = list.filter(p => (p.n || '').toLowerCase().includes(q) || (p.code || '').toLowerCase().includes(q));
@@ -432,6 +449,7 @@ function render() {
   const countText = list.length === 1 ? '1 item' : list.length + ' items';
   const parts = [countText];
   if (state.cat) parts.push(state.cat);
+  if (state.sub) parts.push(state.sub);
   if (state.color) parts.push(state.color);
   $('#count').textContent = parts.join(' · ');
 
@@ -449,8 +467,9 @@ function render() {
         <div class="info">
           <h3 data-open="${esc(p.code)}">${esc(p.n)}</h3>
           <small>${esc(p.t || '')}</small>
+          ${p.sub ? `<small style="color:var(--accent);font-weight:600">${esc(p.sub)}</small>` : ''}
           <div class="row">
-            <span class="price">${p.old ? `<span class="old">${fmt(p.old)}</span>` : ''}${fmt(p.p)}</span>
+            <span class="price">${fmt(p.p)}</span>
             <div class="qty" data-qty="${esc(p.code)}">
               <button type="button" data-dec="${esc(p.code)}" aria-label="Decrease">−</button>
               <output>1</output>
@@ -466,10 +485,7 @@ function render() {
     `;
   }).join('');
 
-  $$('[data-fav]').forEach(b => b.addEventListener('click', e => {
-    e.stopPropagation();
-    toggleFav(b.dataset.fav, b);
-  }));
+  $$('[data-fav]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleFav(b.dataset.fav, b); }));
   $$('[data-open]').forEach(el => el.addEventListener('click', () => openDetails(el.dataset.open)));
   $$('[data-add]').forEach(b => b.addEventListener('click', () => {
     const q = parseInt($(`[data-qty="${b.dataset.add}"] output`).textContent) || 1;
@@ -565,7 +581,7 @@ function sampleColor(x, y) {
     state.scanned = match.code;
     $('#match-name').textContent = match.n + ' · ' + match.c;
     $('#match-note').textContent = 'Closest match — ' + match.code + ' · ' + fmt(match.p) + '. Tap a card below to add it to your cart.';
-    state.color = match.c; state.cat = '';
+    state.color = match.c; state.cat = ''; state.sub = '';
     buildChips(); render();
     $('#shop').scrollIntoView({ behavior: 'smooth' });
   } else {
@@ -600,7 +616,7 @@ function openDetails(code) {
       </div>
       <p style="color:var(--muted)">${esc(p.t || '')}</p>
       <p style="font-weight:700;font-size:1.3rem;color:#fff">${fmt(p.p)}</p>
-      <p style="color:var(--muted);font-size:.9rem">${esc(p.k || '')} · ${esc(p.c || '')} · Code ${esc(p.code)}</p>
+      <p style="color:var(--muted);font-size:.9rem">${esc(p.k || '')} ${p.sub ? '· '+esc(p.sub) : ''} · ${esc(p.c || '')} · Code ${esc(p.code)}</p>
       <p style="color:var(--muted);font-size:.9rem">${p.s === 0 ? 'Out of stock' : p.s + ' in stock'}</p>
       <button class="btn" data-add-detail="${esc(p.code)}" ${p.s === 0 ? 'disabled' : ''} style="width:100%;margin-top:.5rem">${p.s === 0 ? 'Out of stock' : 'Add to cart'}</button>
     </div>
@@ -615,6 +631,14 @@ $('#dt').addEventListener('click', e => { if (e.target.id === 'dt') $('#dt').cla
 function addToCart(code, qty) {
   const p = state.products.find(x => x.code === code);
   if (!p || p.s === 0) return;
+
+  // الصوت الذي تمت إضافته هنا
+  try {
+    const sound = new Audio('https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3');
+    sound.volume = 0.5;
+    sound.play().catch(e => console.log('المتصفح منع الصوت'));
+  } catch(e) {}
+
   const existing = state.cart.find(i => i.code === code);
   if (existing) existing.qty = Math.min(p.s, existing.qty + qty);
   else state.cart.push({ code, qty: Math.min(p.s, qty) });
@@ -625,7 +649,10 @@ function addToCart(code, qty) {
   $('#cart').classList.add('open');
 }
 
-function saveCart() { localStorage.setItem('fz-cart', JSON.stringify(state.cart)); }
+function saveCart() { 
+  try { localStorage.setItem('fz-cart', JSON.stringify(state.cart)); } 
+  catch(e) { console.warn('LocalStorage full', e); }
+}
 
 function cartTotal() {
   return state.cart.reduce((sum, item) => {
@@ -655,8 +682,7 @@ function renderCart() {
   }
 
   $('#cart-items').innerHTML = state.cart.map(item => {
-    const p = state.products.find(x => x.code === item.code);
-    if (!p) return '';
+    const p = state.products.find(x => x.code === item.code) || { n: 'منتج محذوف', p: 0, c: '' };
     return `
       <div class="ci">
         <div>
@@ -665,16 +691,11 @@ function renderCart() {
         </div>
         <div style="text-align:right">
           <div style="font-weight:700">${fmt(p.p * item.qty)}</div>
-          <button class="rm" data-rm="${esc(item.code)}">Remove</button>
+          <button class="rm" data-rm="${esc(item.code)}" type="button">Remove</button>
         </div>
       </div>
     `;
   }).join('');
-
-  $$('[data-rm]').forEach(b => b.addEventListener('click', () => {
-    state.cart = state.cart.filter(i => i.code !== b.dataset.rm);
-    saveCart(); renderCart();
-  }));
 
   $('#co').hidden = false;
   const fee = deliveryFee();
@@ -685,6 +706,15 @@ function renderCart() {
 
   updateWhatsAppLink();
 }
+
+$('#cart-items').onclick = (e) => {
+  if (e.target.classList.contains('rm')) {
+    const codeToRemove = e.target.getAttribute('data-rm');
+    state.cart = state.cart.filter(i => i.code !== codeToRemove);
+    saveCart();
+    renderCart();
+  }
+};
 
 function updateWhatsAppLink() {
   const mode = document.querySelector('input[name="mode"]:checked')?.value || 'Delivery';
@@ -790,4 +820,3 @@ $('#cart-send').addEventListener('click', async e => {
 </script>
 </body>
 </html>
-```

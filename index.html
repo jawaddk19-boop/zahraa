@@ -393,56 +393,132 @@ const DEFAULT_SHIPPING = { Beirut: 4, 'Mount Lebanon': 5, North: 6, South: 6, Be
   } catch(e){}
 })();
 
-/* ===== AUTH ===== */
-auth.onAuthStateChanged(async user => {
-  state.user = user;
-  if (user) {
-    const label = user.displayName || user.email || user.phoneNumber || 'Account';
-    $('#auth-btn').textContent = '👤 ' + label.split('@')[0];
-    try {
-      const ref = db.doc('customers/'+user.uid);
-      const snap = await ref.get();
-      if (snap.exists) {
-        state.profile = snap.data();
-        if (Array.isArray(state.profile.favs)) {
-          state.profile.favs.forEach(c => state.favs.add(c));
-          localStorage.setItem('fz-favs', JSON.stringify([...state.favs]));
+function openAuthModal(mode='login'){
+  const box = $('#auth-box');
+  box.innerHTML = `
+    <h3>Fayrouza Account</h3>
+    <p class="sub-t">Sign in for <strong>10% off</strong> + saved favourites & orders.</p>
+    <div class="auth-tabs">
+      <button type="button" data-am="login">Login</button>
+      <button type="button" data-am="signup">Sign up</button>
+    </div>
+    <div id="auth-panel"></div>
+    <button type="button" class="btn ghost" id="close-auth" style="width:100%;margin-top:.7rem">Cancel</button>
+  `;
+  $('#auth-modal').classList.add('open');
+  $('#close-auth').onclick = () => $('#auth-modal').classList.remove('open');
+
+  const panel = $('#auth-panel');
+
+  function setTab(tab){
+    $$('.auth-tabs button').forEach(b => b.classList.toggle('active', b.dataset.am === tab));
+
+    if (tab === 'login'){
+      panel.innerHTML = `
+        <form class="auth-form" id="email-form">
+          <input type="email" id="auth-email" placeholder="Email" required dir="ltr">
+          <input type="password" id="auth-pass" placeholder="Password" required dir="ltr">
+          <p class="auth-err" id="auth-err"></p>
+          <button type="submit" class="btn">Login</button>
+          <button type="button" class="btn ghost" id="forgot-btn" style="font-size:.85rem">Forgot password?</button>
+        </form>
+        <div class="sep">OR</div>
+        <button type="button" class="btn ghost" id="google-btn" style="width:100%">Continue with Google</button>
+      `;
+
+      $('#email-form').addEventListener('submit', async e => {
+        e.preventDefault(); $('#auth-err').textContent='';
+        try {
+          await auth.signInWithEmailAndPassword($('#auth-email').value.trim(), $('#auth-pass').value);
+          $('#auth-modal').classList.remove('open');
+        } catch(err){ $('#auth-err').textContent = err.message.replace('Firebase: ',''); }
+      });
+
+      $('#forgot-btn').onclick = async () => {
+        const email = $('#auth-email').value.trim();
+        if (!email){ $('#auth-err').textContent = 'Enter your email first, then tap Forgot password.'; return; }
+        try { await auth.sendPasswordResetEmail(email); toast('Reset link sent to your email'); }
+        catch(err){ $('#auth-err').textContent = err.message.replace('Firebase: ',''); }
+      };
+
+      $('#google-btn').onclick = async () => {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        try {
+          const result = await auth.signInWithPopup(provider);
+          const isNew = result.additionalUserInfo?.isNewUser;
+          const savedUid = localStorage.getItem('fz_registered_uid');
+          if (isNew && savedUid && savedUid !== result.user.uid){
+            await auth.signOut();
+            $('#auth-err').textContent = 'هذا الجهاز مسجل بحساب آخر مسبقاً.';
+            return;
+          }
+          localStorage.setItem('fz_registered_uid', result.user.uid);
+          $('#auth-modal').classList.remove('open');
+        } catch(err){ $('#auth-err').textContent = err.message.replace('Firebase: ',''); }
+      };
+
+    } else {
+      panel.innerHTML = `
+        <form class="auth-form" id="email-form">
+          <input type="text" id="reg-name" placeholder="Full name">
+          <input type="text" id="reg-phone" placeholder="Phone (WhatsApp)">
+          <input type="email" id="auth-email" placeholder="Email" required dir="ltr">
+          <input type="password" id="auth-pass" placeholder="Password (min 6 chars)" required dir="ltr">
+          <p class="auth-err" id="auth-err"></p>
+          <button type="submit" class="btn">Create account & get 10%</button>
+        </form>
+        <div class="sep">OR</div>
+        <button type="button" class="btn ghost" id="google-btn" style="width:100%">Continue with Google</button>
+      `;
+
+      $('#email-form').addEventListener('submit', async e => {
+        e.preventDefault(); $('#auth-err').textContent='';
+        if (localStorage.getItem('fz_registered_uid')){
+          $('#auth-err').textContent = 'هذا الجهاز مسجل مسبقاً. استخدم Login.';
+          return;
         }
-        if (Array.isArray(state.profile.cart) && state.profile.cart.length && !state.cart.length) {
-          state.cart = state.profile.cart;
-          saveCart();
+        try {
+          const cred = await auth.createUserWithEmailAndPassword($('#auth-email').value.trim(), $('#auth-pass').value);
+          const name = $('#reg-name').value.trim(), phone = $('#reg-phone').value.trim();
+          if (name) await cred.user.updateProfile({ displayName: name });
+          await db.doc('customers/'+cred.user.uid).set({
+            uid: cred.user.uid,
+            email: cred.user.email,
+            name, phone, address:'',
+            favs:[...state.favs], cart:state.cart,
+            vipDiscount:true,
+            welcomeDiscountUsed:false,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge:true });
+          localStorage.setItem('fz_registered_uid', cred.user.uid);
+          $('#auth-modal').classList.remove('open');
+        } catch(err){
+          if (err.code === 'auth/email-already-in-use'){
+            $('#auth-err').textContent = 'هذا البريد مسجل مسبقاً. استخدم Login.';
+          } else {
+            $('#auth-err').textContent = err.message.replace('Firebase: ','');
+          }
         }
-        if (state.profile.name) $('#co-name').value = state.profile.name;
-        if (state.profile.phone) $('#co-phone').value = state.profile.phone;
-        if (state.profile.address) $('#co-addr').value = state.profile.address;
-      } else {
-        state.profile = { name: user.displayName||'', phone: user.phoneNumber||'', address:'', favs:[...state.favs], cart:state.cart, vipDiscount:true, createdAt: firebase.firestore.FieldValue.serverTimestamp() };
-        await ref.set(state.profile, { merge:true });
-      }
-    } catch(err){ console.warn('profile load:', err); }
-    toast('🎉 Welcome! 10% VIP discount applied');
-  } else {
-    state.profile = null;
-    $('#auth-btn').textContent = '👤 Login';
+      });
+
+      $('#google-btn').onclick = async () => {
+        if (localStorage.getItem('fz_registered_uid')){
+          $('#auth-err').textContent = 'هذا الجهاز مسجل مسبقاً. استخدم Login.';
+          return;
+        }
+        const provider = new firebase.auth.GoogleAuthProvider();
+        try {
+          const result = await auth.signInWithPopup(provider);
+          localStorage.setItem('fz_registered_uid', result.user.uid);
+          $('#auth-modal').classList.remove('open');
+        } catch(err){ $('#auth-err').textContent = err.message.replace('Firebase: ',''); }
+      };
+    }
   }
-  buildChips(); render(); renderCart();
-});
 
-function saveUserProfile(){
-  if (!state.user) return;
-  db.doc('customers/'+state.user.uid).set({
-    name: $('#co-name').value.trim(),
-    phone: $('#co-phone').value.trim(),
-    address: $('#co-addr').value.trim(),
-    favs: [...state.favs],
-    cart: state.cart
-  }, { merge:true }).catch(()=>{});
+  $$('.auth-tabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.am)));
+  setTab(mode);
 }
-
-$('#auth-btn').addEventListener('click', () => {
-  if (state.user) openAccountModal(); else openAuthModal('login');
-});
-
 function openAccountModal(){
   const box = $('#auth-box');
   box.innerHTML = `

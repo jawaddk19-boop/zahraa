@@ -17,31 +17,27 @@ a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--hbg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
-.brand{font:400 1.45rem/1 var(--serif);text-decoration:none;display:flex;align-items:baseline;gap:.6rem;color:#fff;}
+.brand{font:400 1.45rem/1 var(--serif);text-decoration:none;display:flex;align-items:baseline;gap:.6rem;color:#fff}
 .brand span{font:500 1rem/1 var(--sans);color:var(--accent)}
 nav{display:flex;gap:1.4rem;font-size:.95rem}
 nav a{text-decoration:none;color:var(--muted)}
 nav a:hover{color:#fff}
-.btn{display:inline-block;background:var(--btn);color:var(--on-btn);padding:.75rem 1.3rem;border-radius:999px;font:600 .95rem var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;text-align:center;}
+.btn{display:inline-block;background:var(--btn);color:var(--on-btn);padding:.75rem 1.3rem;border-radius:999px;font:600 .95rem var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;text-align:center}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .btn:active{transform:scale(.97)}
-.btn.ghost{background:rgba(255,255,255,0.1);color:#fff;border:1.5px solid var(--line);backdrop-filter:blur(5px);}
+.btn.ghost{background:rgba(255,255,255,0.1);color:#fff;border:1.5px solid var(--line);backdrop-filter:blur(5px)}
 .btn.sm{padding:.45rem .9rem;font-size:.82rem}
-
 #bg-video,#bg-image{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-2;pointer-events:none}
-.vid-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:-1;pointer-events:none;backdrop-filter:blur(2px);}
-
+.vid-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:-1;pointer-events:none;backdrop-filter:blur(2px)}
 .hero{position:relative;min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:transparent}
 .hero-content{max-width:800px;padding:2rem 1.25rem;color:#fff;position:relative;z-index:1;text-shadow:0 4px 20px rgba(0,0,0,.8)}
 .hero h1{font:400 clamp(2.6rem,6.4vw,5rem)/1.05 var(--serif);margin:0 0 1.2rem;animation:up .9s .15s ease both}
 .hero p{font-size:1.15rem;color:#EEE;max-width:45ch;margin:0 auto 2rem;animation:up .9s .35s ease both}
 .cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:up .9s .55s ease both}
-
 section{padding:3rem 0}
-#shop,#story,#faq{background:transparent;padding:3rem 1.25rem;}
-h2{font:400 clamp(1.8rem,3.6vw,2.5rem)/1.1 var(--serif);margin:0 0 .5rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8);}
-.sub{color:var(--muted);margin:0 0 1.6rem;max-width:52ch;text-shadow:0 1px 5px rgba(0,0,0,.8);}
-
+#shop,#story,#faq{background:transparent;padding:3rem 1.25rem}
+h2{font:400 clamp(1.8rem,3.6vw,2.5rem)/1.1 var(--serif);margin:0 0 .5rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.sub{color:var(--muted);margin:0 0 1.6rem;max-width:52ch;text-shadow:0 1px 5px rgba(0,0,0,.8)}
 .scanner,.about{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.6rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.6rem;margin:0 0 1.8rem;backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,0.3)}
 .about{grid-template-columns:1fr 1fr;padding:2.5rem;gap:3rem}
 .preview{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:rgba(0,0,0,.5);border:1.5px dashed var(--line);cursor:crosshair}
@@ -56,13 +52,11 @@ h2{font:400 clamp(1.8rem,3.6vw,2.5rem)/1.1 var(--serif);margin:0 0 .5rem;color:#
 .result{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
 .dot{width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:var(--picked,transparent)}
 .note{color:var(--muted);font-size:.9rem;flex-basis:100%}
-
 .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
 .chip{display:inline-flex;align-items:center;gap:.5rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:.5rem .95rem;border-radius:999px;font:500 .92rem var(--sans);cursor:pointer;transition:transform .15s ease,background .2s,color .2s;backdrop-filter:blur(10px)}
 .chip i{width:.95rem;height:.95rem;border-radius:50%;background:var(--c);border:1px solid rgba(255,255,255,.2)}
 .chip[aria-pressed="true"]{background:var(--ink);color:#111;border-color:var(--ink)}
 .chip:hover{transform:translateY(-2px)}
-
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease;backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,0.2);position:relative}
 .card[hidden]{display:none}
@@ -87,44 +81,36 @@ h2{font:400 clamp(1.8rem,3.6vw,2.5rem)/1.1 var(--serif);margin:0 0 .5rem;color:#
 .bdg{position:absolute;top:.5rem;left:.5rem;z-index:1;background:#E3BC66;color:#111;font-size:.75rem;font-weight:600;padding:.15rem .55rem;border-radius:999px}
 .fav{position:absolute;top:.4rem;right:.4rem;z-index:3;border:0;background:rgba(0,0,0,.5);color:#fff;width:2rem;height:2rem;border-radius:50%;font-size:1.1rem;cursor:pointer;transition:transform .2s;backdrop-filter:blur(5px)}
 .fav[aria-pressed="true"]{background:#E3BC66;color:#111}
-
 .swatches{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem;align-items:center}
 .swatch{width:1.25rem;height:1.25rem;border-radius:4px;border:2px solid transparent;cursor:pointer;background:linear-gradient(135deg,var(--sa,#ccc),var(--sb,#888));transition:transform .2s,border-color .2s;box-shadow:0 0 0 1px rgba(255,255,255,0.2);padding:0}
 .swatch:hover{transform:scale(1.15)}
 .swatch.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 8px rgba(227,188,102,0.5)}
 .swatch-more{font-size:.75rem;color:var(--muted);margin-left:.2rem}
 .color-label{font-size:.78rem;color:var(--accent);font-weight:600;margin-left:.2rem}
-
 .tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
 .tools input,.tools select{flex:1;min-width:140px;padding:.65rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:#fff;font:inherit;backdrop-filter:blur(10px)}
 .tools input::placeholder{color:rgba(255,255,255,0.6)}
 .count{color:var(--muted);margin:.8rem 0 1.2rem;text-shadow:0 1px 5px rgba(0,0,0,.8)}
-
 .facts{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
 .facts li{padding-left:1.1rem;border-left:3px solid var(--gold);color:var(--muted)}
 .facts b{display:block;color:#fff}
 #faq details{border-bottom:1px solid var(--line);padding:.8rem 0}
 #faq summary{cursor:pointer;font-weight:600;color:#fff}
 #faq p{margin:.5rem 0 0;color:var(--muted)}
-
 footer{background:rgba(0,0,0,.8);border-top:1px solid var(--line);padding:2rem 0 2.5rem;color:var(--muted);backdrop-filter:blur(10px)}
 .foot{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between}
 .foot a{color:#fff;text-decoration:none}
-
 .wa-fab{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:60;background:#25D366;color:#073B1A;font-weight:600;padding:.8rem 1.1rem;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3);animation:ring 2.8s ease-in-out infinite}
 .cart-btn{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .cart-btn.bump{animation:bump .5s ease}
-
 .cart-bd{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:100;display:none;opacity:0;transition:opacity .3s ease}
 .cart-bd.open{display:flex;justify-content:flex-end;opacity:1;animation:fadein .3s ease}
 .cart-panel{background:rgba(15,15,15,0.96);border-left:1px solid rgba(255,255,255,0.1);color:#fff;width:min(460px,100%);height:100%;display:flex;flex-direction:column;padding:calc(1.4rem + env(safe-area-inset-top,0px)) 1.4rem calc(1.4rem + env(safe-area-inset-bottom,0px));overflow-y:auto;box-shadow:-20px 0 50px rgba(0,0,0,0.5);animation:slidein .3s ease}
 @keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
-
 .cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1rem}
 .cart-head h2{font-size:1.7rem;margin:0;color:#fff;font-family:var(--serif)}
 .cart-x{background:none;border:0;font-size:2.4rem;line-height:1;color:var(--muted);cursor:pointer}
 .cart-x:hover{color:#fff}
-
 .cart-items{flex:1;overflow-y:auto;padding-right:.5rem;margin-bottom:1rem;min-height:180px}
 .ci{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.9rem 0;border-bottom:1px solid var(--line)}
 .ci img{width:65px;height:80px;object-fit:cover;border-radius:8px}
@@ -134,13 +120,11 @@ footer{background:rgba(0,0,0,.8);border-top:1px solid var(--line);padding:2rem 0
 .ci-actions{text-align:right}
 .ci-actions .price{font-weight:700;color:var(--accent);margin-bottom:.4rem;font-size:1rem}
 .rm{background:none;border:0;color:#ff6b6b;cursor:pointer;font-size:.82rem;text-decoration:underline;padding:0}
-
 .cart-summary{display:grid;gap:.35rem;margin-top:auto;padding-top:1rem;border-top:1px solid var(--line);font-size:.92rem}
 .cart-summary .line{display:flex;justify-content:space-between;color:var(--muted)}
 .cart-summary .line.vip{color:#2ecc71;font-weight:600}
 .cart-summary .line.total{font-size:1.3rem;font-weight:700;color:#fff;padding-top:.4rem;border-top:1px solid var(--line);margin-top:.2rem}
 .cart-summary .line.total span:last-child{color:var(--accent)}
-
 .co{display:grid;gap:.75rem;margin-bottom:1rem}
 .co label,.co .lbl,.co legend{font-weight:600;font-size:.82rem;display:grid;gap:.2rem;color:var(--muted)}
 .co input[type=text],.co textarea,.co select{width:100%;padding:.55rem .65rem;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.5);color:#fff;font:inherit;font-size:.88rem}
@@ -148,18 +132,16 @@ footer{background:rgba(0,0,0,.8);border-top:1px solid var(--line);padding:2rem 0
 .co .rad{display:flex;align-items:center;gap:.5rem;font-weight:500;flex-direction:row;color:#fff;font-size:.88rem}
 .co-err{color:#FF8A80;font-weight:500;margin:0;min-height:1.1em;font-size:.82rem}
 .cart-send{display:block;text-align:center;width:100%;padding:.95rem;font-size:1.05rem;margin-top:auto}
-
-/* Auth & Account Modal */
 .modal-bd{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);z-index:120;display:none;place-items:center;padding:1rem}
 .modal-bd.open{display:grid;animation:fadein .25s ease}
 .modal-box{background:rgba(18,18,18,0.98);border:1px solid var(--line);border-radius:20px;width:min(440px,100%);max-height:90vh;overflow-y:auto;padding:1.6rem;color:#fff;box-shadow:0 25px 60px rgba(0,0,0,.6)}
 .modal-box h3{margin:0 0 .3rem;font:400 1.6rem var(--serif);color:#fff}
 .modal-box p.sub-t{margin:0 0 1rem;color:var(--muted);font-size:.88rem}
 .auth-tabs{display:flex;gap:.5rem;margin-bottom:1rem}
-.auth-tabs button{flex:1;padding:.5rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:600;cursor:pointer}
+.auth-tabs button{flex:1;padding:.5rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:600;cursor:pointer;font-size:.85rem}
 .auth-tabs button.active{background:var(--accent);color:#111;border-color:var(--accent)}
-.auth-form{display:grid;gap:.75rem}
-.auth-form input{padding:.65rem .75rem;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.5);color:#fff;font:inherit}
+.auth-form{display:grid;gap:.7rem}
+.auth-form input{padding:.62rem .72rem;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.5);color:#fff;font:inherit}
 .auth-err{color:#FF8A80;font-size:.85rem;margin:0;min-height:1.2em}
 .vip-banner{background:linear-gradient(135deg,rgba(227,188,102,.2),rgba(227,188,102,.05));border:1px solid var(--accent);border-radius:12px;padding:.9rem;margin-bottom:1rem;text-align:center}
 .vip-banner strong{color:var(--accent);font-size:1.05rem;display:block}
@@ -167,14 +149,15 @@ footer{background:rgba(0,0,0,.8);border-top:1px solid var(--line);padding:2rem 0
 .order-mini{border:1px solid var(--line);border-radius:10px;padding:.7rem;margin-bottom:.6rem;font-size:.84rem}
 .order-mini .om-head{display:flex;justify-content:space-between;margin-bottom:.3rem}
 .order-mini .st{color:var(--accent);font-weight:600}
-
+.sep{display:flex;align-items:center;gap:.6rem;color:var(--muted);font-size:.8rem;margin:.3rem 0}
+.sep::before,.sep::after{content:'';flex:1;height:1px;background:var(--line)}
+#recaptcha-container{min-height:0}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes down{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 @keyframes bump{30%{transform:scale(1.2)}60%{transform:scale(.95)}}
 @keyframes ring{0%,100%{box-shadow:0 6px 20px rgba(0,0,0,.3),0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 6px 20px rgba(0,0,0,.3),0 0 0 12px rgba(37,211,102,0)}}
 header{animation:down .6s ease both}
-
 @media (max-width:760px){
   nav{display:none}
   .about,.scanner{grid-template-columns:1fr;padding:1.4rem}
@@ -189,7 +172,6 @@ header{animation:down .6s ease both}
 </style>
 </head>
 <body>
-
 <video autoplay loop muted playsinline poster="" id="bg-video" aria-hidden="true" style="display:none;"></video>
 <img id="bg-image" src="" alt="" aria-hidden="true" style="display:none;">
 <div class="vid-ov" aria-hidden="true"></div>
@@ -217,7 +199,6 @@ header{animation:down .6s ease both}
   <section id="shop" class="wrap">
     <h2>Find your colour</h2>
     <p class="sub">Upload a photo of a piece of clothing and we’ll match it to our closest scarf shade, or pick a colour by hand below.</p>
-    
     <div class="scanner" id="scan">
       <div class="preview" id="preview" role="button" tabindex="0" aria-label="Photo preview. Tap to sample a colour.">
         <canvas id="canvas" width="480" height="600"></canvas>
@@ -234,7 +215,6 @@ header{animation:down .6s ease both}
         <div class="result" aria-live="polite"><span class="dot" id="dot"></span><strong id="match-name">No photo yet</strong><span class="note" id="match-note">Upload a photo to scan a colour.</span></div>
       </div>
     </div>
-    
     <div class="tools">
       <input type="search" id="q" placeholder="Search by name or code" aria-label="Search">
       <select id="sort" aria-label="Sort">
@@ -244,12 +224,10 @@ header{animation:down .6s ease both}
       </select>
       <button type="button" class="btn ghost" id="fav-only" aria-pressed="false" style="background:rgba(255,255,255,0.1)">♡ Favourites</button>
     </div>
-    
     <div class="chips" id="main-cats" role="group" aria-label="Main Category"></div>
     <div class="chips" id="cats" role="group" aria-label="Fabric" style="display:none"></div>
     <div class="chips" id="sub-chips" role="group" aria-label="Design" style="display:none"></div>
     <div class="chips" id="chips" role="group" aria-label="Colour"></div>
-
     <p class="count" id="count" aria-live="polite">Loading…</p>
     <div class="grid" id="grid"></div>
   </section>
@@ -269,10 +247,10 @@ header{animation:down .6s ease both}
       </ul>
     </div>
   </section>
-  
+
   <section id="faq" class="wrap">
     <h2>Good to know</h2>
-    <details><summary>How do I get 10% off?</summary><p>Sign in or create an account using the Login button at the top, and the 10% VIP discount is applied automatically in your cart.</p></details>
+    <details><summary>How do I get 10% off?</summary><p>Sign in or create an account, and the 10% VIP discount is applied automatically in your cart.</p></details>
     <details><summary>How can I pay?</summary><p>Cash on delivery or Whish Money. If you pick up from the store, you pay at the store.</p></details>
     <details><summary>Do you deliver?</summary><p>Yes, across Lebanon. The delivery fee depends on your area and is shown in your cart.</p></details>
     <details><summary>How does the colour scanner work?</summary><p>Upload a photo of your outfit and tap the colour you want to match. We show the closest scarf shades.</p></details>
@@ -283,7 +261,6 @@ header{animation:down .6s ease both}
 <a class="wa-fab" id="wa-fab" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
 <button type="button" class="btn cart-btn" id="cart-btn">Cart (<span id="cart-n">0</span>)</button>
 
-<!-- Cart Drawer -->
 <div class="cart-bd" id="cart">
   <div class="cart-panel" role="dialog" aria-label="Your cart">
     <div class="cart-head">
@@ -321,14 +298,10 @@ header{animation:down .6s ease both}
   </div>
 </div>
 
-<!-- Product Details -->
 <div class="cart-bd" id="dt"><div class="cart-panel" id="dt-p" role="dialog" aria-label="Product details"></div></div>
 
-<!-- Auth / Account Modal -->
 <div class="modal-bd" id="auth-modal">
-  <div class="modal-box" id="auth-box">
-    <!-- Dynamic content -->
-  </div>
+  <div class="modal-box" id="auth-box"></div>
 </div>
 
 <footer id="contact">
@@ -393,7 +366,6 @@ const state = {
   profile: null,
   main: '', cat: '', sub: '', color: '', q: '', sort: '', favOnly: false
 };
-
 const DEFAULT_SHIPPING = { Beirut: 4, 'Mount Lebanon': 5, North: 6, South: 6, Bekaa: 6 };
 
 (async () => {
@@ -408,9 +380,7 @@ const DEFAULT_SHIPPING = { Beirut: 4, 'Mount Lebanon': 5, North: 6, South: 6, Be
     const s = await db.doc('settings/site').get();
     if (s.exists) state.settings = s.data();
   } catch(e){}
-
   applySettings(); buildChips(); buildAreaOptions(); render(); renderCart();
-
   try {
     db.collection('products').onSnapshot(snap => {
       const list = snap.docs.map(d => ({ id:d.id, ...d.data() })).filter(p => p && (p.n || p.code));
@@ -423,17 +393,17 @@ const DEFAULT_SHIPPING = { Beirut: 4, 'Mount Lebanon': 5, North: 6, South: 6, Be
   } catch(e){}
 })();
 
-/* ===== AUTH & VIP 10% ===== */
+/* ===== AUTH ===== */
 auth.onAuthStateChanged(async user => {
   state.user = user;
   if (user) {
-    $('#auth-btn').textContent = '👤 ' + (user.displayName || user.email.split('@')[0]);
+    const label = user.displayName || user.email || user.phoneNumber || 'Account';
+    $('#auth-btn').textContent = '👤 ' + label.split('@')[0];
     try {
       const ref = db.doc('customers/'+user.uid);
       const snap = await ref.get();
       if (snap.exists) {
         state.profile = snap.data();
-        // Sync saved favs & cart (#2)
         if (Array.isArray(state.profile.favs)) {
           state.profile.favs.forEach(c => state.favs.add(c));
           localStorage.setItem('fz-favs', JSON.stringify([...state.favs]));
@@ -442,12 +412,11 @@ auth.onAuthStateChanged(async user => {
           state.cart = state.profile.cart;
           saveCart();
         }
-        // Autofill checkout form (#3)
         if (state.profile.name) $('#co-name').value = state.profile.name;
         if (state.profile.phone) $('#co-phone').value = state.profile.phone;
         if (state.profile.address) $('#co-addr').value = state.profile.address;
       } else {
-        state.profile = { name: user.displayName || '', phone:'', address:'', favs:[...state.favs], cart:state.cart, vipDiscount:true, createdAt: firebase.firestore.FieldValue.serverTimestamp() };
+        state.profile = { name: user.displayName||'', phone: user.phoneNumber||'', address:'', favs:[...state.favs], cart:state.cart, vipDiscount:true, createdAt: firebase.firestore.FieldValue.serverTimestamp() };
         await ref.set(state.profile, { merge:true });
       }
     } catch(err){ console.warn('profile load:', err); }
@@ -470,106 +439,188 @@ function saveUserProfile(){
   }, { merge:true }).catch(()=>{});
 }
 
-$('#auth-btn').addEventListener('click', () => openAuthModal('login'));
-function openAuthModal(mode='login'){
+$('#auth-btn').addEventListener('click', () => {
+  if (state.user) openAccountModal(); else openAuthModal('login');
+});
+
+function openAccountModal(){
   const box = $('#auth-box');
-  if (state.user){
-    // Account view (#5 orders + #6 VIP badge)
-    box.innerHTML = `
-      <h3>My Account</h3>
-      <p class="sub-t">${esc(state.user.email)}</p>
-      <div class="vip-banner">
-        <strong>★ Fayrouza VIP</strong>
-        <small>You have 10% off automatically applied on your order + saved favourites & cart.</small>
-      </div>
-      <div id="my-orders"><p style="color:var(--muted);font-size:.85rem">Loading your orders...</p></div>
-      <div style="display:flex;gap:.6rem;margin-top:1rem">
-        <button class="btn ghost" id="close-auth" style="flex:1">Close</button>
-        <button class="btn" id="logout-btn" style="flex:1">Logout</button>
-      </div>
-    `;
-    $('#auth-modal').classList.add('open');
-    $('#close-auth').onclick = () => $('#auth-modal').classList.remove('open');
-    $('#logout-btn').onclick = () => { auth.signOut(); $('#auth-modal').classList.remove('open'); };
-
-    db.collection('orders').where('uid','==',state.user.uid).get()
-      .then(snap => {
-        const list = snap.docs.map(d=>({id:d.id,...d.data()}));
-        const boxO = $('#my-orders');
-        if (!list.length){ boxO.innerHTML = '<p style="color:var(--muted);font-size:.85rem">No orders yet.</p>'; return; }
-        boxO.innerHTML = '<p style="font-weight:600;font-size:.9rem;margin:.6rem 0 .4rem">Recent Orders</p>' +
-          list.slice(-5).reverse().map(o => `
-            <div class="order-mini">
-              <div class="om-head"><span>#${esc(o.id.slice(-6))}</span><span class="st">${esc(statusLabel(o.status))}</span></div>
-              <div>${esc((o.items||[]).map(i=>i.name).join(', '))} — <strong>$${esc(o.total)}</strong></div>
-            </div>
-          `).join('');
-      }).catch(err => {
-        $('#my-orders').innerHTML = '<p style="color:var(--muted);font-size:.82rem">Orders history will appear after first order.</p>';
-      });
-    return;
-  }
-
   box.innerHTML = `
-    <h3>Fayrouza VIP</h3>
-    <p class="sub-t">Sign in or create an account and get <strong>10% off</strong> instantly.</p>
-    <div class="auth-tabs">
-      <button type="button" data-am="login" class="${mode==='login'?'active':''}">Login</button>
-      <button type="button" data-am="signup" class="${mode==='signup'?'active':''}">Sign up</button>
+    <h3>My Account</h3>
+    <p class="sub-t">${esc(state.user.email || state.user.phoneNumber || '')}</p>
+    <div class="vip-banner">
+      <strong>★ Fayrouza VIP</strong>
+      <small>10% discount applied automatically + saved favourites & cart.</small>
     </div>
-    <form class="auth-form" id="auth-form">
-      <div id="signup-fields" style="display:${mode==='signup'?'grid':'none'};gap:.7rem">
-        <input type="text" id="reg-name" placeholder="Full name">
-        <input type="text" id="reg-phone" placeholder="Phone (WhatsApp)">
-      </div>
-      <input type="email" id="auth-email" placeholder="Email" required dir="ltr">
-      <input type="password" id="auth-pass" placeholder="Password" required dir="ltr">
-      <p class="auth-err" id="auth-err"></p>
-      <button type="submit" class="btn" id="auth-submit">${mode==='login'?'Login':'Create account & get 10%'}</button>
-      <button type="button" class="btn ghost" id="close-auth">Cancel</button>
-    </form>
+    <div id="my-orders"><p style="color:var(--muted);font-size:.85rem">Loading your orders...</p></div>
+    <div style="display:flex;gap:.6rem;margin-top:1rem">
+      <button class="btn ghost" id="close-auth" style="flex:1">Close</button>
+      <button class="btn" id="logout-btn" style="flex:1">Logout</button>
+    </div>
   `;
   $('#auth-modal').classList.add('open');
-  let curMode = mode;
-  $$('.auth-tabs button').forEach(b => b.addEventListener('click', () => {
-    curMode = b.dataset.am;
-    $$('.auth-tabs button').forEach(x=>x.classList.toggle('active', x===b));
-    $('#signup-fields').style.display = curMode==='signup'?'grid':'none';
-    $('#auth-submit').textContent = curMode==='login'?'Login':'Create account & get 10%';
-    $('#auth-err').textContent = '';
-  }));
   $('#close-auth').onclick = () => $('#auth-modal').classList.remove('open');
+  $('#logout-btn').onclick = () => { auth.signOut(); $('#auth-modal').classList.remove('open'); };
 
-  $('#auth-form').addEventListener('submit', async e => {
-    e.preventDefault();
-    const email = $('#auth-email').value.trim();
-    const pass = $('#auth-pass').value;
-    $('#auth-err').textContent = '';
-    try {
-      if (curMode === 'signup'){
-        const cred = await auth.createUserWithEmailAndPassword(email, pass);
-        const name = $('#reg-name').value.trim();
-        const phone = $('#reg-phone').value.trim();
-        if (name) await cred.user.updateProfile({ displayName: name });
-        await db.doc('customers/'+cred.user.uid).set({
-          name, phone, address:'', favs:[...state.favs], cart:state.cart,
-          vipDiscount:true, createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge:true });
-      } else {
-        await auth.signInWithEmailAndPassword(email, pass);
-      }
-      $('#auth-modal').classList.remove('open');
-    } catch(err){
-      $('#auth-err').textContent = err.message.replace('Firebase: ','');
-    }
+  db.collection('orders').where('uid','==',state.user.uid).get().then(snap => {
+    const list = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+    const boxO = $('#my-orders');
+    if (!list.length){ boxO.innerHTML = '<p style="color:var(--muted);font-size:.85rem">No orders yet.</p>'; return; }
+    boxO.innerHTML = '<p style="font-weight:600;font-size:.9rem;margin:.6rem 0 .4rem">Recent Orders</p>' +
+      list.slice(-5).reverse().map(o => `
+        <div class="order-mini">
+          <div class="om-head"><span>#${esc(o.id.slice(-6))}</span><span class="st">${esc(statusLabel(o.status))}</span></div>
+          <div>${esc((o.items||[]).map(i=>i.name).join(', '))} — <strong>$${esc(o.total)}</strong></div>
+        </div>`).join('');
+  }).catch(() => {
+    $('#my-orders').innerHTML = '<p style="color:var(--muted);font-size:.82rem">Orders history will appear after first order.</p>';
   });
+}
+
+let phoneConfirmation = null;
+let recaptchaVerifier = null;
+
+function openAuthModal(mode='login'){
+  const box = $('#auth-box');
+  box.innerHTML = `
+    <h3>Fayrouza Account</h3>
+    <p class="sub-t">Sign in for <strong>10% off</strong> + saved favourites & orders.</p>
+    <div class="auth-tabs">
+      <button type="button" data-am="login">Login</button>
+      <button type="button" data-am="signup">Sign up</button>
+      <button type="button" data-am="phone">Phone</button>
+    </div>
+    <div id="auth-panel"></div>
+    <button type="button" class="btn ghost" id="close-auth" style="width:100%;margin-top:.7rem">Cancel</button>
+  `;
+  $('#auth-modal').classList.add('open');
+  $('#close-auth').onclick = () => { $('#auth-modal').classList.remove('open'); };
+
+  const panel = $('#auth-panel');
+  function setTab(tab){
+    $$('.auth-tabs button').forEach(b => b.classList.toggle('active', b.dataset.am === tab));
+    if (tab === 'login'){
+      panel.innerHTML = `
+        <form class="auth-form" id="email-form">
+          <input type="email" id="auth-email" placeholder="Email" required dir="ltr">
+          <input type="password" id="auth-pass" placeholder="Password" required dir="ltr">
+          <p class="auth-err" id="auth-err"></p>
+          <button type="submit" class="btn">Login</button>
+          <button type="button" class="btn ghost" id="forgot-btn" style="font-size:.85rem">Forgot password?</button>
+        </form>
+        <div class="sep">OR</div>
+        <button type="button" class="btn ghost" id="google-btn" style="width:100%">Continue with Google</button>
+        <button type="button" class="btn ghost" id="apple-btn" style="width:100%;margin-top:.5rem">Continue with Apple</button>
+      `;
+      $('#email-form').addEventListener('submit', async e => {
+        e.preventDefault(); $('#auth-err').textContent='';
+        try {
+          await auth.signInWithEmailAndPassword($('#auth-email').value.trim(), $('#auth-pass').value);
+          $('#auth-modal').classList.remove('open');
+        } catch(err){ $('#auth-err').textContent = err.message.replace('Firebase: ',''); }
+      });
+      $('#forgot-btn').onclick = async () => {
+        const email = $('#auth-email').value.trim();
+        if (!email){ $('#auth-err').textContent = 'Enter your email first, then tap Forgot password.'; return; }
+        try {
+          await auth.sendPasswordResetEmail(email);
+          toast('Reset link sent to your email');
+        } catch(err){ $('#auth-err').textContent = err.message.replace('Firebase: ',''); }
+      };
+      $('#google-btn').onclick = async () => {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        try {
+          await auth.signInWithPopup(provider);
+          $('#auth-modal').classList.remove('open');
+        } catch(err){ $('#auth-err').textContent = err.message.replace('Firebase: ',''); }
+      };
+      $('#apple-btn').onclick = async () => {
+        const provider = new firebase.auth.OAuthProvider('apple.com');
+        try {
+          await auth.signInWithPopup(provider);
+          $('#auth-modal').classList.remove('open');
+        } catch(err){ $('#auth-err').textContent = err.message.replace('Firebase: ',''); }
+      };
+    } else if (tab === 'signup'){
+      panel.innerHTML = `
+        <form class="auth-form" id="email-form">
+          <input type="text" id="reg-name" placeholder="Full name">
+          <input type="text" id="reg-phone" placeholder="Phone (WhatsApp)">
+          <input type="email" id="auth-email" placeholder="Email" required dir="ltr">
+          <input type="password" id="auth-pass" placeholder="Password (min 6 chars)" required dir="ltr">
+          <p class="auth-err" id="auth-err"></p>
+          <button type="submit" class="btn">Create account & get 10%</button>
+        </form>
+        <div class="sep">OR</div>
+        <button type="button" class="btn ghost" id="google-btn" style="width:100%">Continue with Google</button>
+        <button type="button" class="btn ghost" id="apple-btn" style="width:100%;margin-top:.5rem">Continue with Apple</button>
+      `;
+      $('#email-form').addEventListener('submit', async e => {
+        e.preventDefault(); $('#auth-err').textContent='';
+        try {
+          const cred = await auth.createUserWithEmailAndPassword($('#auth-email').value.trim(), $('#auth-pass').value);
+          const name = $('#reg-name').value.trim(), phone = $('#reg-phone').value.trim();
+          if (name) await cred.user.updateProfile({ displayName: name });
+          await db.doc('customers/'+cred.user.uid).set({
+            name, phone, address:'', favs:[...state.favs], cart:state.cart, vipDiscount:true,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge:true });
+          $('#auth-modal').classList.remove('open');
+        } catch(err){ $('#auth-err').textContent = err.message.replace('Firebase: ',''); }
+      });
+      $('#google-btn').onclick = async () => {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        try { await auth.signInWithPopup(provider); $('#auth-modal').classList.remove('open'); }
+        catch(err){ $('#auth-err').textContent = err.message.replace('Firebase: ',''); }
+      };
+      $('#apple-btn').onclick = async () => {
+        const provider = new firebase.auth.OAuthProvider('apple.com');
+        try { await auth.signInWithPopup(provider); $('#auth-modal').classList.remove('open'); }
+        catch(err){ $('#auth-err').textContent = err.message.replace('Firebase: ',''); }
+      };
+    } else {
+      panel.innerHTML = `
+        <div class="auth-form">
+          <input type="tel" id="phone-num" placeholder="+961 71 234567" dir="ltr">
+          <div id="recaptcha-container"></div>
+          <p class="auth-err" id="auth-err"></p>
+          <button type="button" class="btn" id="send-code-btn">Send verification code</button>
+          <div id="otp-box" style="display:none;gap:.6rem">
+            <input type="text" id="otp-code" placeholder="Enter 6-digit code" inputmode="numeric" dir="ltr">
+            <button type="button" class="btn" id="verify-code-btn">Verify & Login</button>
+          </div>
+        </div>
+      `;
+      recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size:'invisible' });
+      $('#send-code-btn').onclick = async () => {
+        const phone = $('#phone-num').value.trim();
+        if (!phone){ $('#auth-err').textContent = 'Enter your phone number with country code'; return; }
+        $('#auth-err').textContent = '';
+        try {
+          phoneConfirmation = await auth.signInWithPhoneNumber(phone, recaptchaVerifier);
+          $('#otp-box').style.display = 'grid';
+          toast('Verification code sent by SMS');
+        } catch(err){ $('#auth-err').textContent = err.message.replace('Firebase: ',''); }
+      };
+      $('#verify-code-btn').onclick = async () => {
+        const code = $('#otp-code').value.trim();
+        if (!phoneConfirmation || !code) return;
+        try {
+          await phoneConfirmation.confirm(code);
+          $('#auth-modal').classList.remove('open');
+        } catch(err){ $('#auth-err').textContent = err.message.replace('Firebase: ',''); }
+      };
+    }
+  }
+  $$('.auth-tabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.am)));
+  setTab(mode);
 }
 
 function statusLabel(s){
   return { new:'New', confirmed:'Confirmed', shipped:'Shipped', delivered:'Delivered', cancelled:'Cancelled' }[s] || s || 'New';
 }
 
-/* ===== SETTINGS / UI ===== */
+/* ===== SETTINGS / CATALOG / CART ===== */
 function applySettings(){
   const s = state.settings || {};
   if (s.heroTitle) $('.hero h1').textContent = s.heroTitle;
@@ -686,8 +737,7 @@ function render(){
           <div class="stock ${stockNum>0&&stockNum<=3?'low':''}">${out?'Out of stock':stockNum+' in stock'}</div>
           <button class="btn ord" data-add="${esc(code)}" ${out?'disabled style="opacity:.5"':''}>${out?'Out of stock':'Add to cart'}</button>
         </div>
-      </article>
-    `;
+      </article>`;
   }).join('');
 
   $$('[data-fav]').forEach(b=>b.addEventListener('click', e=>{ e.stopPropagation(); toggleFav(b.dataset.fav,b); }));
@@ -771,7 +821,6 @@ function sampleColor(x,y){
   const px=Math.floor(x),py=Math.floor(y);
   if(px<0||py<0||px>=canvas.width||py>=canvas.height) return;
   const i=(py*canvas.width+px)*4, r=imageData.data[i], g=imageData.data[i+1], b=imageData.data[i+2];
-  const hex='#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
   const match=findClosest(r,g,b);
   if(match){
     $('#match-name').textContent = match.p.n + (match.col?.c?' · '+match.col.c:'');
@@ -889,11 +938,10 @@ function renderCart(){
 
   $('#co').hidden=false;
   const sub=cartTotal();
-  const vip = state.user ? sub*0.10 : 0; // 10% upon login
+  const vip = state.user ? sub*0.10 : 0;
   const fee = deliveryFee();
   const total = sub - vip + fee;
   const mode = document.querySelector('input[name="mode"]:checked')?.value;
-
   $('#sum-sub').textContent = fmt(sub);
   $('#vip-row').hidden = vip<=0;
   $('#sum-vip').textContent = '-'+fmt(vip);
@@ -935,7 +983,7 @@ function updateWhatsAppLink(){
   lines.push(`Payment: ${pay==='Cash'?'Cash on delivery':'Whish Money'}`);
   if($('#co-gift').checked) lines.push('🎁 This is a gift');
   if(notes) lines.push(`Notes: ${notes}`);
-  if(state.user) lines.push(`Account: ${state.user.email}`);
+  if(state.user) lines.push(`Account: ${state.user.email||state.user.phoneNumber||''}`);
   $('#cart-send').href = `https://wa.me/${state.whatsappNum||'96181439656'}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
 
@@ -977,7 +1025,7 @@ $('#cart-send').addEventListener('click', async e=>{
     area:$('#co-area')?.value||'', time:$('#co-time')?.value||'',
     address:$('#co-addr').value.trim(), gift:$('#co-gift').checked, notes:$('#co-notes').value.trim(),
     uid: state.user ? state.user.uid : null,
-    email: state.user ? state.user.email : null,
+    email: state.user ? (state.user.email||state.user.phoneNumber||null) : null,
     status:'new',
     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
     userAgent: navigator.userAgent.slice(0,180)
@@ -991,7 +1039,6 @@ $('#cart-send').addEventListener('click', async e=>{
   } finally { btn.removeAttribute('aria-busy'); }
 });
 
-/* Toast */
 function toast(msg){
   let t=document.getElementById('fz-toast');
   if(!t){ t=document.createElement('div'); t.id='fz-toast'; Object.assign(t.style,{position:'fixed',bottom:'5rem',left:'50%',transform:'translateX(-50%)',background:'#E3BC66',color:'#111',padding:'.7rem 1.3rem',borderRadius:'999px',fontWeight:'700',zIndex:300,transition:'opacity .25s',boxShadow:'0 10px 25px rgba(0,0,0,.4)'}); document.body.appendChild(t); }

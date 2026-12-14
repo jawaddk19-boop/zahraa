@@ -1014,7 +1014,8 @@ function renderCart(){
 
   $('#co').hidden=false;
   const sub=cartTotal();
-  const vip = state.user ? sub*0.10 : 0;
+  const isEligible = state.user && state.profile && !state.profile.welcomeDiscountUsed;
+const vip = isEligible ? sub * 0.10 : 0;
   const fee = deliveryFee();
   const total = sub - vip + fee;
   const mode = document.querySelector('input[name="mode"]:checked')?.value;
@@ -1039,7 +1040,8 @@ $('#cart-items').onclick = e => {
 function updateWhatsAppLink(){
   const mode=document.querySelector('input[name="mode"]:checked')?.value||'Delivery';
   const pay=document.querySelector('input[name="pay"]:checked')?.value||'Cash';
-  const sub=cartTotal(), vip=state.user?sub*0.10:0, fee=deliveryFee(), total=sub-vip+fee;
+  const isEligible = state.user && state.profile && !state.profile.welcomeDiscountUsed;
+const sub=cartTotal(), vip=isEligible?sub*0.10:0, fee=deliveryFee(), total=sub-vip+fee;
   const lines=['Hello Fayrouza, new order:',''];
   state.cart.forEach(item=>{
     const p=state.products.find(x=>x.code===item.code);

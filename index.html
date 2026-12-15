@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fayrouza Scarves · Silk in every shade of turquoise</title>
+<link rel="icon" type="image/jpeg" href="logo-icon.jpg">
+<link rel="apple-touch-icon" href="logo-icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,6 +21,9 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:va
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
 .brand{font:400 1.45rem/1 var(--serif);text-decoration:none;display:flex;align-items:baseline;gap:.6rem;color:#fff}
 .brand span{font:500 1rem/1 var(--sans);color:var(--accent)}
+.brand-logo{display:block;height:42px;width:auto;mix-blend-mode:screen}
+.hero-logo{display:block;height:clamp(120px,22vh,190px);width:auto;margin:0 auto 1.4rem;mix-blend-mode:screen;animation:up .9s ease both}
+.foot-logo{display:block;height:56px;width:auto;margin-bottom:.8rem;mix-blend-mode:screen}
 nav{display:flex;gap:1.4rem;font-size:.95rem}
 nav a{text-decoration:none;color:var(--muted)}
 nav a:hover{color:#fff}
@@ -198,6 +203,7 @@ footer{background:rgba(0,0,0,.8);border-top:1px solid var(--line);padding:2rem 0
 header{animation:down .6s ease both}
 @media (max-width:760px){
   nav{display:none}
+  .brand-logo{height:30px}
   .about,.scanner{grid-template-columns:1fr;padding:1.4rem}
   .preview{max-width:280px;width:100%;margin:0 auto}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
@@ -216,7 +222,7 @@ header{animation:down .6s ease both}
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top">Fayrouza <span lang="ar" dir="rtl">فيروزة</span></a>
+    <a class="brand" href="#top" aria-label="Fayrouza Scarves, home"><img class="brand-logo" src="logo-full.jpg" alt="Fayrouza Scarves"></a>
     <nav aria-label="Main"><a href="#shop">Shop</a><a href="#gift-voucher">Gift Voucher</a><a href="#story">Our story</a></nav>
     <div style="display:flex;gap:.5rem;align-items:center">
       <button class="btn ghost sm" id="auth-btn">👤 Login</button>
@@ -228,6 +234,7 @@ header{animation:down .6s ease both}
 <main id="top">
   <section class="hero" style="padding:0">
     <div class="hero-content">
+      <img class="hero-logo" src="logo-icon.jpg" alt="" aria-hidden="true">
       <h1>Fayrouza, your colour and elegance.</h1>
       <p>A collection of esarp, mandil and khaliji scarves in the most beautiful colours. Sign in to get 10% off your first order.</p>
       <div class="cta"><a class="btn" href="#shop">Shop scarves</a><a class="btn ghost" href="#gift-voucher">Gift Voucher</a></div>
@@ -416,7 +423,7 @@ header{animation:down .6s ease both}
 
 <footer id="contact">
   <div class="wrap foot">
-    <div><strong style="font:400 1.3rem var(--serif);color:#fff">Fayrouza Scarves</strong><br>© <span id="yr">2026</span> Fayrouza Scarves. Prices in USD.</div>
+    <div><img class="foot-logo" src="logo-full.jpg" alt="Fayrouza Scarves">©<span id="yr">2026</span> Fayrouza Scarves. Prices in USD.</div>
     <div>WhatsApp: <a href="#" id="phone" target="_blank" rel="noopener">+96181439656</a><br>Instagram: <a href="https://instagram.com/fayrouza.scarves" target="_blank" rel="noopener" id="ig-link">@fayrouza.scarves</a><br><span id="hours">Open daily, 9:00 am to 7:00 pm</span></div>
   </div>
 </footer>

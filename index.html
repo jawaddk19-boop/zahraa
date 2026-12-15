@@ -207,42 +207,6 @@ header{animation:down .6s ease both}
   #shop,#story,#faq{padding:2rem .9rem}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-/* ===== الشعارات ===== */
-.brand img{
-  height: 46px;
-  width: auto;
-  max-width: 210px;
-  object-fit: contain;
-  display: block;
-  mix-blend-mode: screen;
-}
-.hero-logo{
-  height: 130px;
-  width: auto;
-  display: block;
-  margin: 0 auto 1.2rem;
-  mix-blend-mode: screen;
-  filter: drop-shadow(0 6px 22px rgba(227,188,102,.35));
-  animation: up .9s ease both;
-}
-.footer-logo{
-  height: 36px;
-  width: auto;
-  display: block;
-  margin-bottom: .5rem;
-  mix-blend-mode: screen;
-}
-.auth-logo{
-  height: 64px;
-  width: auto;
-  display: block;
-  margin: 0 auto .6rem;
-  mix-blend-mode: screen;
-}
-@media (max-width:760px){
-  .brand img{ height: 34px; max-width: 150px; }
-  .hero-logo{ height: 90px; }
-}
 </style>
 </head>
 <body>
@@ -252,7 +216,7 @@ header{animation:down .6s ease both}
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="Fayrouza Scarves">   <img src="logo-full.png" alt="Fayrouza Scarves"> </a>
+    <a class="brand" href="#top">Fayrouza <span lang="ar" dir="rtl">فيروزة</span></a>
     <nav aria-label="Main"><a href="#shop">Shop</a><a href="#gift-voucher">Gift Voucher</a><a href="#story">Our story</a></nav>
     <div style="display:flex;gap:.5rem;align-items:center">
       <button class="btn ghost sm" id="auth-btn">👤 Login</button>
